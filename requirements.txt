@@ -1,7 +1,7 @@
-asgiref==3.14.0
-Django==6.1.4
-python-dotenv>=1.0,<2.0
-sqlparse==0.6.1
-tzdata==2026.6
-requests>=2.32,<3.0
-whitenoise>=6.8,<7.0
+asgiref
+Django
+python-dotenv
+sqlparse
+tzdata
+requests
+whitenoise
