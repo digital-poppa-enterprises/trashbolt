@@ -1,0 +1,16 @@
+# Ignore IDE/editor configs
+.vscode/
+
+# Ignore local environment variables; may contain secrets
+.env
+
+# Ignore Python cache & artifacts
+__pycache__/
+*.pyc
+staticfiles/
+
+# Ignore DB
+db.sqlite3
+
+# Ignore virtual environment if present inside
+venv/

@@ -1,0 +1,319 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | MyTrashbolt{% endblock %}
+{% block meta_title %}Trashbolt | MyTrashbolt{% endblock %}
+{% block meta_description %}Manage your Trashbolt profile and saved collection addresses.{% endblock %}
+{% block og_description %}Manage your Trashbolt profile and saved collection addresses.{% endblock %}
+{% block twitter_title %}Trashbolt | MyTrashbolt{% endblock %}
+{% block twitter_description %}Manage your Trashbolt profile and saved collection addresses.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}
+{% block page_name %}profile{% endblock %}
+{% block content %}
+  <div class="min-h-[884px] flex flex-col lg:flex-row">
+    <aside
+      class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 bg-surface border-r border-outline z-30">
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-xl">
+        <a aria-label="Trashbolt Home"
+          class="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          href="{% url 'home:home' %}">
+          <img alt="Trashbolt" class="h-10 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+        </a>
+      </div>
+      <nav aria-label="Application navigation" class="flex-1 px-gutter-md flex flex-col gap-gutter-xs">
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'home:home' %}">
+          <i aria-hidden="true" class="bi bi-house-door text-xl"></i>
+          <span>Home</span>
+        </a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'services:services' %}">
+          <i aria-hidden="true" class="bi bi-grid text-xl"></i>
+          <span>Services</span>
+        </a>
+        <a aria-current="page"
+          class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md bg-primary-container text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'mytrashbolt:profile' %}">
+          <i aria-hidden="true" class="bi bi-person text-xl"></i>
+          <span>MyTrashbolt</span>
+        </a>
+      </nav>
+    </aside>
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="bg-surface lg:bg-transparent">
+        <div
+          class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-gutter-md">
+          <a aria-label="Trashbolt Home"
+            class="lg:hidden inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            href="{% url 'home:home' %}">
+            <img alt="Trashbolt" class="h-9 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+          </a>
+          <div class="hidden lg:block"></div>
+          <a aria-label="{% if notification_unread_count %}Notifications ({{ notification_unread_count }} unread){% else %}Notifications{% endif %}"
+            class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:notifications' %}">
+            <i aria-hidden="true" class="bi {% if notification_unread_count %}bi-bell-fill{% else %}bi-bell{% endif %} text-xl"></i>
+            {% if notification_unread_count %}
+              <span aria-hidden="true" class="notification-badge bg-primary text-on-primary">{% if notification_unread_count > 99 %}99+{% else %}{{ notification_unread_count }}{% endif %}</span>
+            {% endif %}
+          </a>
+        </div>
+      </header>
+      <main
+        class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md pb-24 lg:pb-12 flex flex-col gap-gutter-xl">
+        {% if messages %}
+          <div class="flex flex-col gap-gutter-xs" aria-live="polite">
+            {% for message in messages %}
+              <p class="rounded-md px-gutter-md py-gutter-sm {% if message.tags == 'error' %}bg-error-container text-on-error-container{% else %}bg-primary-container text-on-primary-container{% endif %} font-label text-label-md">{{ message }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface">
+            MyTrashbolt
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Manage your personal information and collection addresses.
+          </p>
+        </section>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start tb-profile-sections">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg tb-profile-personal-column">
+            <section aria-labelledby="personal-info-heading"
+              class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <h2 class="font-headline text-headline-md text-on-surface" id="personal-info-heading">
+                  Personal Information
+                </h2>
+                <button
+                  class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md text-primary font-label text-label-lg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0"
+                  id="open-edit-profile" type="button">
+                  <span>Edit Details</span>
+                </button>
+              </div>
+              <dl id="profile-info" class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-gutter-md"
+                data-skeleton-template="profile-info" data-skeleton-group="profile"
+                data-skeleton-label="personal information">
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Full Name</dt>
+                  <dd class="font-body text-body-lg text-on-surface" id="profile-name">{{ request.user.full_name|default:request.user.email }}</dd>
+                </div>
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <dt class="font-label text-label-md text-on-surface-variant">Email Address</dt>
+                  <dd class="font-body text-body-lg text-on-surface break-words" id="profile-email">
+                    {{ request.user.email }}</dd>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <dt class="font-label text-label-md text-on-surface-variant">Phone Number</dt>
+                  <dd class="font-body text-body-lg text-on-surface tabular-nums" id="profile-phone">{{ profile_phone|default:"Not set" }}
+                  </dd>
+                </div>
+              </dl>
+            </section>
+            <section aria-label="Account options"
+              class="bg-surface rounded-lg shadow-sm divide-y divide-outline tb-profile-account">
+              <a class="px-gutter-lg min-h-[52px] flex items-center justify-between gap-gutter-md text-on-surface hover:bg-surface-variant transition-colors duration-state-change ease-state-change rounded-t-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href="{% url 'privacy' %}">
+                <span class="font-body text-body-lg">Privacy Policy</span>
+                <i aria-hidden="true" class="bi bi-chevron-right text-on-surface-variant text-base"></i>
+              </a>
+              <a class="px-gutter-lg min-h-[52px] flex items-center justify-between gap-gutter-md text-on-surface hover:bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                href="{% url 'terms' %}">
+                <span class="font-body text-body-lg">Terms &amp; Conditions</span>
+                <i aria-hidden="true" class="bi bi-chevron-right text-on-surface-variant text-base"></i>
+              </a>
+              <button
+                class="w-full px-gutter-lg min-h-[52px] flex items-center justify-between gap-gutter-md text-error hover:bg-surface-variant transition-colors duration-state-change ease-state-change rounded-b-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error"
+                id="open-logout" type="button">
+                <span class="font-label text-label-lg">Log Out</span>
+                <i aria-hidden="true" class="bi bi-box-arrow-right text-base"></i>
+              </button>
+            </section>
+          </div>
+          <section aria-labelledby="saved-addresses-heading"
+            class="lg:col-span-7 flex flex-col gap-gutter-md tb-profile-addresses">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-0.5">
+                <h2 class="font-headline text-headline-md text-on-surface" id="saved-addresses-heading">
+                  Saved Collection Addresses
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant">
+                  Save addresses to make future bookings faster.
+                </p>
+              </div>
+              <button
+                class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-md bg-surface text-primary border border-outline font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0 w-fit"
+                id="open-add-address" type="button">
+                <i aria-hidden="true" class="bi bi-plus-lg text-base"></i>
+                <span>Add New Address</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-gutter-md" id="address-list" data-skeleton-template="profile-addresses"
+              data-skeleton-group="profile" data-skeleton-label="saved addresses">
+              {% for address in saved_addresses %}
+                <article class="bg-surface rounded-lg p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-0.5 min-w-0">
+                    {% if address.label %}<span class="font-label text-label-md text-primary">{{ address.label }}</span>{% endif %}
+                    <span class="font-title text-title-md text-on-surface">{{ address.street }}</span>
+                    <span class="font-body text-body-md text-on-surface-variant">{{ address.area }}</span>
+                  </div>
+                  <div class="flex items-center gap-gutter-md shrink-0">
+                    <button type="button" data-edit-address
+                      data-url="{% url 'mytrashbolt:address_edit' address.pk %}"
+                      data-label="{{ address.label }}" data-street="{{ address.street }}" data-area="{{ address.area }}"
+                      class="min-h-[40px] px-gutter-sm font-label text-label-lg text-primary hover:underline">Edit</button>
+                    <form action="{% url 'mytrashbolt:address_delete' address.pk %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="min-h-[40px] px-gutter-sm font-label text-label-lg text-error hover:underline">Remove</button>
+                    </form>
+                  </div>
+                </article>
+              {% empty %}
+                <div class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col items-start gap-gutter-xs" id="address-empty">
+                  <h3 class="font-title text-title-md text-on-surface">No saved addresses yet.</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">
+                    Save an address to use it more quickly when booking.
+                  </p>
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <nav aria-label="Bottom navigation" class="tb-mobile-nav lg:hidden">
+      <a class="tb-mobile-nav__item" data-nav-key="home" href="{% url 'home:home' %}">
+        <i aria-hidden="true" class="bi bi-house-door"></i><span>Home</span>
+      </a>
+      <a class="tb-mobile-nav__item" data-nav-key="services" href="{% url 'services:services' %}">
+        <i aria-hidden="true" class="bi bi-grid"></i><span>Services</span>
+      </a>
+      <a aria-current="page" class="tb-mobile-nav__item" data-nav-key="profile"
+        href="{% url 'mytrashbolt:profile' %}">
+        <i aria-hidden="true" class="bi bi-person"></i><span>MyTrashbolt</span>
+      </a>
+    </nav>
+  </div>
+  <div aria-labelledby="edit-profile-title" aria-modal="true"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-secondary/40 p-0 sm:p-gutter-md"
+    id="edit-profile-modal" role="dialog">
+    <div
+      class="w-full sm:max-w-md bg-surface rounded-t-xl sm:rounded-lg p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-headline text-headline-md text-on-surface" id="edit-profile-title">Edit Details</h3>
+        <button aria-label="Close"
+          class="w-9 h-9 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"
+          id="close-edit-profile" type="button">
+          <i aria-hidden="true" class="bi bi-x-lg text-base"></i>
+        </button>
+      </div>
+      <form action="{% url 'mytrashbolt:profile' %}" class="flex flex-col gap-gutter-md" id="edit-profile-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="profile">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Full Name</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            id="edit-name" name="full_name" value="{{ profile_form.full_name.value|default:request.user.full_name }}" required type="text" />
+          {% for error in profile_form.full_name.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Email Address</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface-variant text-on-surface-variant border border-outline font-body text-body-md"
+            id="edit-email" value="{{ request.user.email }}" readonly type="email" />
+          <span class="font-label text-label-sm text-on-surface-variant">Your verified email address cannot be changed here.</span>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Phone Number</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            id="edit-phone" name="phone_number" value="{{ profile_form.phone_number.value|default:profile_phone }}" required type="tel" />
+          {% for error in profile_form.phone_number.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button
+            class="min-h-[44px] px-gutter-md rounded-md font-label text-label-lg text-on-surface-variant hover:bg-surface-variant"
+            id="cancel-edit-profile" type="button">Cancel</button>
+          <button
+            class="tb-cta inline-flex items-center justify-center rounded-md text-on-primary font-label text-label-lg"
+            type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div aria-labelledby="address-modal-title" aria-modal="true"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-secondary/40 p-0 sm:p-gutter-md"
+    id="address-modal" data-open-on-load="{% if address_form.errors %}true{% else %}false{% endif %}" role="dialog">
+    <div
+      class="w-full sm:max-w-md bg-surface rounded-t-xl sm:rounded-lg p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 class="font-headline text-headline-md text-on-surface" id="address-modal-title">Add New Address</h3>
+        <button aria-label="Close"
+          class="w-9 h-9 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-variant"
+          id="close-address-modal" type="button">
+          <i aria-hidden="true" class="bi bi-x-lg text-base"></i>
+        </button>
+      </div>
+      <form action="{% url 'mytrashbolt:address_add' %}" class="flex flex-col gap-gutter-md" id="address-form" method="post">
+        {% csrf_token %}
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Address Label (Optional)</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            id="addr-label" name="label" value="{{ address_form.label.value|default:'' }}" placeholder="e.g. Home, Office" type="text" />
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Full Address</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            id="addr-street" name="street" value="{{ address_form.street.value|default:'' }}" placeholder="House number and street name" required type="text" />
+          {% for error in address_form.street.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Area or Neighbourhood</span>
+          <input
+            class="w-full min-h-[48px] px-gutter-md rounded-md bg-surface text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            id="addr-area" name="area" value="{{ address_form.area.value|default:'' }}" placeholder="e.g. Ikenegbu, New Owerri" required type="text" />
+          {% for error in address_form.area.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button
+            class="min-h-[44px] px-gutter-md rounded-md font-label text-label-lg text-on-surface-variant hover:bg-surface-variant"
+            id="cancel-address-modal" type="button">Cancel</button>
+          <button
+            class="tb-cta inline-flex items-center justify-center rounded-md text-on-primary font-label text-label-lg"
+            type="submit">Save Address</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div aria-labelledby="logout-modal-title" aria-modal="true"
+    class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-secondary/40 p-gutter-md"
+    id="logout-modal" role="dialog">
+    <div class="w-full max-w-sm bg-surface rounded-lg p-gutter-lg shadow-md flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 class="font-headline text-headline-md text-on-surface" id="logout-modal-title">Log out of Trashbolt?</h3>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          You can sign back in anytime using your email address.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button
+          class="min-h-[44px] px-gutter-md rounded-md font-label text-label-lg text-on-surface-variant hover:bg-surface-variant"
+          id="cancel-logout" type="button">Cancel</button>
+        <form action="{% url 'accounts:logout' %}" method="post">
+          {% csrf_token %}
+          <button
+            class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-md bg-error text-on-error font-label text-label-lg hover:opacity-90"
+            type="submit">Log Out</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/shared/core.js' %}"></script>
+  <script src="{% static 'js/shared/ui.js' %}"></script>
+  <script src="{% static 'js/shared/skeleton.js' %}"></script>
+  <script src="{% static 'js/pages/profile.js' %}?v=2"></script>
+{% endblock %}

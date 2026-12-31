@@ -1,0 +1,220 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Services{% endblock %}
+{% block meta_title %}Trashbolt | Services{% endblock %}
+{% block meta_description %}Explore Trashbolt's instant, scheduled, and monthly waste collection services.{% endblock %}
+{% block og_description %}Explore Trashbolt's instant, scheduled, and monthly waste collection services.{% endblock %}
+{% block twitter_title %}Trashbolt | Services{% endblock %}
+{% block twitter_description %}Explore Trashbolt's instant, scheduled, and monthly waste collection services.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}
+{% block page_name %}services{% endblock %}
+{% block content %}
+  <div class="min-h-[884px] flex flex-col lg:flex-row">
+    <aside
+      class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 bg-surface border-r border-outline z-30">
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-xl">
+        <a aria-label="Trashbolt Home"
+          class="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          href="{% url 'home:home' %}">
+          <img alt="Trashbolt" class="h-10 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+        </a>
+      </div>
+      <nav aria-label="Application navigation" class="flex-1 px-gutter-md flex flex-col gap-gutter-xs">
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'home:home' %}">
+          <i aria-hidden="true" class="bi bi-house-door text-xl"></i>
+          <span>Home</span>
+        </a>
+        <a aria-current="page"
+          class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md bg-primary-container text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'services:services' %}">
+          <i aria-hidden="true" class="bi bi-grid text-xl"></i>
+          <span>Services</span>
+        </a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'mytrashbolt:profile' %}">
+          <i aria-hidden="true" class="bi bi-person text-xl"></i>
+          <span>MyTrashbolt</span>
+        </a>
+      </nav>
+    </aside>
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="bg-surface lg:bg-transparent">
+        <div
+          class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-gutter-md">
+          <a aria-label="Trashbolt Home"
+            class="lg:hidden inline-flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            href="{% url 'home:home' %}">
+            <img alt="Trashbolt" class="h-9 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+          </a>
+          <div class="hidden lg:block"></div>
+          <a aria-label="{% if notification_unread_count %}Notifications ({{ notification_unread_count }} unread){% else %}Notifications{% endif %}"
+            class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:notifications' %}">
+            <i aria-hidden="true" class="bi {% if notification_unread_count %}bi-bell-fill{% else %}bi-bell{% endif %} text-xl"></i>
+            {% if notification_unread_count %}
+              <span aria-hidden="true" class="notification-badge bg-primary text-on-primary">{% if notification_unread_count > 99 %}99+{% else %}{{ notification_unread_count }}{% endif %}</span>
+            {% endif %}
+          </a>
+        </div>
+      </header>
+      <main
+        class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md pb-24 lg:pb-12 flex flex-col gap-gutter-xl">
+        <section class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h1 class="font-headline text-headline-lg text-on-surface">
+            Our Services
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Regular household trash collection across our three launch routes. Your route day is confirmed after booking.
+          </p>
+        </section>
+        <section aria-labelledby="launch-routes-heading" class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" id="launch-routes-heading">Monthly route days</h2>
+          <ul class="font-body text-body-md text-on-surface-variant list-disc pl-5">
+            <li>Monday · New Owerri / Works Layout</li>
+            <li>Wednesday · Ikenegbu / Aladinma</li>
+            <li>Saturday · Douglas Road / Tetlow / Relief Market</li>
+          </ul>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Each monthly plan includes one pickup per week on your route day. Choose a morning or evening window for each pickup.
+          </p>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 class="font-headline text-headline-md text-on-surface">Scheduled pickup days by route:</h3>
+            <ul class="font-body text-body-md text-on-surface-variant list-disc pl-5">
+              {% for route_schedule in scheduled_route_schedule %}
+                <li>{{ route_schedule.weekday }} · {{ route_schedule.route }}{% if not route_schedule.available %} (currently unavailable){% endif %}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+        <section aria-label="Collection services"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md lg:gap-gutter-lg items-stretch"
+          data-booking-url="{% url 'bookings:create' %}"
+          data-skeleton-template="service-cards" data-skeleton-group="services"
+          data-skeleton-label="collection services">
+          <article
+            class="h-full bg-surface rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg"
+            data-service-card="instant" id="service-instant">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i aria-hidden="true" class="bi bi-lightning-charge text-xl"></i>
+                </div>
+                <span
+                  class="hidden inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                  data-selected-badge="">
+                  Selected
+                </span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface">
+                  Instant Pickup
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Request a standard household-waste pickup at the earliest available time on your route. Next-day pickup is subject to capacity.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">₦{{ service_prices.instant }} · one pickup</span>
+              <a
+                class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                href="{% url 'bookings:create' %}?service=instant">
+                <span class="tb-arrow-text">Book Instant Pickup</span>
+                <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+              </a>
+            </div>
+          </article>
+          <article
+            class="h-full bg-surface rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg"
+            data-service-card="scheduled" id="service-scheduled">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i aria-hidden="true" class="bi bi-calendar2-week text-xl"></i>
+                </div>
+                <span
+                  class="hidden inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                  data-selected-badge="">
+                  Selected
+                </span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface">
+                  Scheduled Pickup
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Choose dates on your route's assigned weekday: Tuesday for New Owerri / Works Layout, Thursday for Ikenegbu / Aladinma, or Friday for Douglas Road / Tetlow / Relief Market.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">₦{{ service_prices.scheduled }} per pickup</span>
+              <a
+                class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                href="{% url 'bookings:create' %}?service=scheduled">
+                <span class="tb-arrow-text">Schedule a Pickup</span>
+                <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+              </a>
+            </div>
+          </article>
+          <article
+            class="h-full bg-surface rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg"
+            data-service-card="monthly" id="service-monthly">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i aria-hidden="true" class="bi bi-arrow-repeat text-xl"></i>
+                </div>
+                <span
+                  class="hidden inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+                  data-selected-badge="">
+                  Selected
+                </span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-headline-md text-on-surface">
+                  Monthly Collection
+                </h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Prepay for four weekly household-waste pickups on your route day. Choose a morning or evening window for each pickup.
+                </p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant">₦{{ service_prices.monthly }} · 30 days · 4 weekly pickups (₦{{ service_prices.monthly_per_visit }} per visit)</span>
+              <a
+                class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                href="{% url 'bookings:create' %}?service=monthly">
+                <span class="tb-arrow-text">View Monthly Plan</span>
+                <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+              </a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav aria-label="Bottom navigation" class="tb-mobile-nav lg:hidden">
+      <a class="tb-mobile-nav__item" data-nav-key="home" href="{% url 'home:home' %}">
+        <i aria-hidden="true" class="bi bi-house-door"></i><span>Home</span>
+      </a>
+      <a aria-current="page" class="tb-mobile-nav__item" data-nav-key="services"
+        href="{% url 'services:services' %}">
+        <i aria-hidden="true" class="bi bi-grid"></i><span>Services</span>
+      </a>
+      <a class="tb-mobile-nav__item" data-nav-key="profile" href="{% url 'mytrashbolt:profile' %}">
+        <i aria-hidden="true" class="bi bi-person"></i><span>MyTrashbolt</span>
+      </a>
+    </nav>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/shared/core.js' %}"></script>
+  <script src="{% static 'js/shared/ui.js' %}"></script>
+  <script src="{% static 'js/shared/skeleton.js' %}"></script>
+  <script src="{% static 'js/pages/services.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,596 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block html_class %} class="scroll-smooth"{% endblock %}
+{% block title %}Trashbolt | Waste collection made simple{% endblock %}
+{% block meta_title %}Trashbolt | Waste collection made simple{% endblock %}
+{% block meta_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}
+{% block og_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}
+{% block twitter_title %}Trashbolt | Waste collection made simple{% endblock %}
+{% block twitter_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}
+{% block page_name %}landing{% endblock %}
+{% block content %}
+  <div class="min-h-[884px] flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-surface">
+      <div
+        class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-[72px] md:h-24 flex items-center justify-between gap-gutter-md">
+        <a aria-label="Trashbolt home"
+          class="inline-flex items-center shrink-0 py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+          href="#top">
+          <img alt="Trashbolt" class="h-12 lg:h-16 w-auto object-contain"
+            src="{% static 'images/trashbolt-navbar.png' %}">
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-md lg:gap-gutter-xl">
+          <a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-xs"
+            href="#how-it-works">
+            <span>How It Works</span>
+          </a>
+
+          <a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-xs"
+            href="#services">
+            <span>Services</span>
+          </a>
+
+          <a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-xs"
+            href="#why-trashbolt">
+            <span>Why Trashbolt</span>
+          </a>
+
+          <a class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-gutter-xs py-gutter-xs"
+            href="#faqs">
+            <span>FAQs</span>
+          </a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-gutter-md shrink-0">
+          <a class="tb-signin-link inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'accounts:login' %}">
+            <span>Sign In</span>
+          </a>
+
+          <a class="tb-cta inline-flex items-center justify-center gap-gutter-sm rounded-md text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            href="{% url 'accounts:signup' %}">
+            <span>Get Started</span>
+          </a>
+        </div>
+
+        <button aria-controls="mobile-menu-panel" aria-expanded="false" aria-label="Open navigation menu"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface text-on-surface transition-colors duration-state-change ease-state-change hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          id="mobile-menu-toggle" type="button">
+          <i aria-hidden="true" class="bi bi-list text-2xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+      
+      <!-- Mobile Side Drawer -->
+      <div aria-hidden="true" inert
+        class="fixed inset-0 z-50 lg:hidden pointer-events-none opacity-0 transition-opacity duration-300 ease-out"
+        id="mobile-menu-overlay">
+
+        <div class="absolute inset-0 bg-on-surface/40" id="mobile-menu-backdrop"></div>
+
+        <aside aria-label="Mobile navigation drawer" aria-modal="true" role="dialog"
+          class="absolute top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-surface shadow-xl px-page-margin pb-gutter-lg flex flex-col transform translate-x-full transition-transform duration-300 ease-out"
+          id="mobile-menu-panel">
+          <div class="h-[72px] flex items-center justify-start shrink-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-md pt-gutter-sm">
+            <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-xs">
+              <a class="mobile-nav-link min-h-[44px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface-variant"
+                href="#how-it-works">
+                <span>How It Works</span>
+              </a>
+
+              <a class="mobile-nav-link min-h-[44px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface-variant"
+                href="#services">
+                <span>Services</span>
+              </a>
+
+              <a class="mobile-nav-link min-h-[44px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface-variant"
+                href="#why-trashbolt">
+                <span>Why Trashbolt</span>
+              </a>
+
+              <a class="mobile-nav-link min-h-[44px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-on-surface hover:bg-surface-variant"
+                href="#faqs">
+                <span>FAQs</span>
+              </a>
+            </nav>
+
+            <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+              <a class="mobile-nav-link tb-mobile-signin min-h-[44px] flex items-center px-gutter-sm rounded-md font-label text-label-lg text-primary hover:bg-surface-variant"
+                href="{% url 'accounts:login' %}">
+                <span>Sign In</span>
+              </a>
+
+              <a class="mobile-nav-link tb-cta w-full inline-flex items-center justify-center gap-gutter-sm rounded-md text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                href="{% url 'accounts:signup' %}">
+                <span>Get Started</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="flex-1" id="top">
+
+      <!-- Hero -->
+      <section class="hero-section relative min-h-[620px] lg:min-h-[680px] flex items-center justify-center">
+        <div aria-hidden="true" class="hero-overlay absolute inset-0 pointer-events-none"></div>
+        
+        <div
+          class="relative z-10 w-full max-w-4xl mx-auto px-page-margin md:px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="font-label text-label-md uppercase tracking-widest text-on-surface">
+            WASTE COLLECTION IN OWERRI
+          </span>
+
+          <h1 class="hero-heading text-balance">
+            Waste collection made simple.
+          </h1>
+
+          <p class="tb-hero-support font-body text-body-lg text-on-surface text-pretty max-w-2xl">
+            Book reliable waste collection in Owerri without the stress of arranging it yourself. Choose a service,
+            schedule your collection and let Trashbolt handle the rest.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-gutter-lg pt-gutter-sm">
+            <a class="tb-cta inline-flex items-center justify-center gap-gutter-sm rounded-md text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              href="{% url 'accounts:signup' %}">
+              <span>Get Started</span>
+            </a>
+
+            <a class="tb-arrow-link tb-explore-services inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+              href="#services">
+
+              <span class="tb-arrow-text">Explore Services</span>
+              <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="bg-background py-section md:py-20" id="how-it-works">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface">How Trashbolt Works</h2>
+
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Getting your waste collected is simple. Here's what to expect.
+              </p>
+            </div>
+
+            <div class="lg:col-span-8 flex flex-col gap-gutter-xl max-w-2xl">
+              <div class="flex items-start gap-gutter-md md:gap-gutter-lg">
+                <i aria-hidden="true" class="bi bi-layers text-2xl md:text-3xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                  <h3 class="font-title text-title-md text-on-surface text-pretty">
+                    Choose the collection that works for you
+                  </h3>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Need a one time collection? Choose Instant Pickup to see the earliest available collection window.
+                    Prefer to plan ahead? Choose 1–3 scheduled pickups on the weekday assigned to your route within 30 days,
+                    and select a morning or evening window for each. For regular collections, choose Monthly Collection
+                    and review the prepaid 30-day plan.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md md:gap-gutter-lg">
+                <i aria-hidden="true" class="bi bi-geo-alt text-2xl md:text-3xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                  <h3 class="font-title text-title-md text-on-surface text-pretty">
+                    Tell us where to collect your waste
+                  </h3>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Enter your collection address, neighbourhood, nearby landmark and any instructions that will help
+                    our collection team locate your property. Review your selected service, collection details and total
+                    price before making payment.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-gutter-md md:gap-gutter-lg">
+                <i aria-hidden="true" class="bi bi-truck text-2xl md:text-3xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs min-w-0 flex-1">
+                  <h3 class="font-title text-title-md text-on-surface text-pretty">
+                    Stay informed until your collection is complete
+                  </h3>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Once your payment is confirmed, your booking appears in your Trashbolt account. Follow its progress
+                    as the request is received, confirmed, assigned and completed. Your booking details and payment
+                    information remain accessible whenever you need them.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Services -->
+      <section class="bg-background pb-section md:pb-20 pt-gutter-lg" id="services">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-on-surface">Our Collection Services</h2>
+
+            <p class="font-body text-body-lg text-on-surface-variant">Choose how you want your waste collected.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article
+              class="h-full bg-surface rounded-xl p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i aria-hidden="true" class="bi bi-lightning-charge text-xl"></i>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Instant Pickup</h3>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Request a collection using the earliest available pickup window for your address.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Pricing shown before payment.</span>
+                
+                <a class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+                  data-service="Instant Pickup" href="{% url 'accounts:signup' %}">
+
+                  <span class="tb-arrow-text">Explore Instant Pickup</span>
+                  <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="h-full bg-surface rounded-xl p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i aria-hidden="true" class="bi bi-calendar2-week text-xl"></i>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Scheduled Pickup</h3>
+
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Choose an available date and collection time that fits your schedule.
+                  </p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Pricing shown before payment.</span>
+
+                <a class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+                  data-service="Scheduled Pickup" href="{% url 'accounts:signup' %}">
+                  <span class="tb-arrow-text">Explore Scheduled Pickup</span>
+
+                  <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+                </a>
+              </div>
+            </article>
+
+            <article
+              class="h-full bg-surface rounded-xl p-gutter-xl shadow-sm hover:shadow-md transition-shadow duration-state-change ease-state-change flex flex-col justify-between gap-gutter-lg">
+              
+              <div class="flex flex-col gap-gutter-md">
+                <div
+                  class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  
+                  <i aria-hidden="true" class="bi bi-arrow-repeat text-xl"></i>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Monthly Collection</h3>
+                  
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Pay upfront for a 30-day collection plan with a defined number of pickups.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-variant">Pricing shown before payment.</span>
+                
+                <a class="tb-arrow-link inline-flex items-center gap-1.5 min-h-[44px] font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-sm"
+                  data-service="Monthly Collection" href="{% url 'accounts:signup' %}">
+                  <span class="tb-arrow-text">Explore Monthly Collection</span>
+                  
+                  <i aria-hidden="true" class="bi bi-arrow-right tb-arrow-icon text-base"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Trashbolt -->
+      <section class="bg-surface py-section md:py-20" id="why-trashbolt">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-4 flex flex-col gap-gutter-xs">
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance">
+                A simpler way to arrange waste collection.
+              </h2>
+             
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Built for dependable residential and personal waste collection without guesswork.
+              </p>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-gutter-xl">
+              <div class="flex items-start gap-gutter-md">
+                <i aria-hidden="true" class="bi bi-check-circle text-2xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Convenient booking</h3>
+                  
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Choose a service and submit your collection details without a lengthy process.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md">
+                <i aria-hidden="true" class="bi bi-sliders text-2xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Flexible collection options</h3>
+                  
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Request the earliest available pickup, select a date or use a monthly plan.
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-md">
+                <i aria-hidden="true" class="bi bi-receipt text-2xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Clear pricing</h3>
+                  
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Review the service and total amount before completing payment.
+                  </p>
+                </div>
+              </div>
+              
+              <div class="flex items-start gap-gutter-md">
+                <i aria-hidden="true" class="bi bi-clock-history text-2xl text-primary shrink-0 mt-0.5"></i>
+                
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-on-surface">Organised collection scheduling</h3>
+                  
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Follow your booking status from your Trashbolt account.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Service Coverage -->
+      <section class="bg-secondary text-on-secondary py-section md:py-20" id="coverage">
+        <div
+          class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <div class="inline-flex items-center gap-gutter-xs text-outline-variant">
+              <i aria-hidden="true" class="bi bi-geo-alt text-lg"></i>
+              
+              <span class="font-label text-label-md uppercase tracking-widest">Owerri, Imo State</span>
+            </div>
+            
+            <h2 class="font-headline text-headline-lg text-on-secondary">Serving Owerri.</h2>
+            
+            <p class="font-body text-body-lg text-outline-variant text-pretty max-w-prose">
+              Trashbolt is launching in Owerri. Enter your collection address during booking to check whether your
+              location is currently serviceable.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <a class="tb-cta inline-flex items-center justify-center gap-gutter-sm rounded-md text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
+              href="{% url 'accounts:signup' %}">
+              <span>Get Started</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      
+      <!-- Frequently Asked Questions -->
+      <section class="bg-surface py-section md:py-20" id="faqs">
+        <div class="max-w-3xl mx-auto px-page-margin md:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface">Frequently Asked Questions</h2>
+            
+            <p class="font-body text-body-lg text-on-surface-variant">
+              Clear answers on booking, schedules, pricing, and monthly plans.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs" id="faq-accordion">
+            <div>
+              <button aria-controls="faq-panel-1" aria-expanded="true"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                <span class="font-title text-title-md text-on-surface">Where does Trashbolt currently operate?</span>
+                <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change rotate-180 shrink-0"></i>
+              </button>
+
+              <div class="faq-panel pb-gutter-lg pr-gutter-xl" id="faq-panel-1">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Trashbolt is launching in Owerri. You can check your collection address during booking to confirm
+                  whether service is available in your area.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button aria-controls="faq-panel-2" aria-expanded="false"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                
+                <span class="font-title text-title-md text-on-surface">How do I book a collection?</span>
+                
+                <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0"></i>
+              </button>
+              
+              <div class="faq-panel hidden pb-gutter-lg pr-gutter-xl" id="faq-panel-2">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Choose a service, enter your collection address, provide the required collection details and review
+                  your total before payment.
+                </p>
+              </div>
+            </div>
+            
+            <div>
+              <button aria-controls="faq-panel-3" aria-expanded="false"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                
+                <span class="font-title text-title-md text-on-surface">What is the difference between Instant and
+                  Scheduled Pickup?</span>
+                
+                  <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0"></i>
+              </button>
+              <div class="faq-panel hidden pb-gutter-lg pr-gutter-xl" id="faq-panel-3">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Instant Pickup shows the earliest available collection window. Scheduled Pickup lets you choose from
+                  available dates and times.
+                </p>
+              </div>
+            </div>
+            
+            <div>
+              <button aria-controls="faq-panel-4" aria-expanded="false"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                
+                <span class="font-title text-title-md text-on-surface">How does Monthly Collection work?</span>
+                
+                <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0"></i>
+              </button>
+              
+              <div class="faq-panel hidden pb-gutter-lg pr-gutter-xl" id="faq-panel-4">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Monthly Collection is a prepaid 30-day plan. The plan details show the number of collections included
+                  and the schedule before you pay. Renewal is manual.
+                </p>
+              </div>
+            </div>
+            
+            <div>
+              <button aria-controls="faq-panel-5" aria-expanded="false"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                
+                <span class="font-title text-title-md text-on-surface">When do I pay?</span>
+                
+                <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0"></i>
+              </button>
+              
+              <div class="faq-panel hidden pb-gutter-lg pr-gutter-xl" id="faq-panel-5">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  You review your booking and complete payment before your collection request is submitted to Trashbolt.
+                </p>
+              </div>
+            </div>
+            
+            <div>
+              <button aria-controls="faq-panel-6" aria-expanded="false"
+                class="faq-trigger w-full min-h-[56px] py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                type="button">
+                
+                <span class="font-title text-title-md text-on-surface">Can I cancel or reschedule a booking?</span>
+                
+                <i aria-hidden="true"
+                  class="bi bi-chevron-down faq-chevron text-on-surface-variant transition-transform duration-state-change ease-state-change shrink-0"></i>
+              </button>
+              
+              <div class="faq-panel hidden pb-gutter-lg pr-gutter-xl" id="faq-panel-6">
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  Cancellation and rescheduling depend on the booking status and Trashbolt's service terms. The options
+                  available for your booking will be shown in your account.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="bg-background py-section md:py-20">
+        <div
+          class="max-w-3xl mx-auto px-page-margin md:px-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-on-surface text-balance">
+            Ready to make waste collection easier?
+          </h2>
+          
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            Create your Trashbolt account and book your first collection in a few simple steps.
+          </p>
+          
+          <div class="pt-gutter-xs flex justify-center">
+            <a class="tb-cta inline-flex items-center justify-center gap-gutter-sm rounded-md text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              href="{% url 'accounts:signup' %}">
+              <span>Get Started</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline">
+      <div
+        class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="py-gutter-xs">
+          <img alt="Trashbolt — Your waste collection, simplified." class="h-20 md:h-24 w-auto object-contain"
+            src="{% static 'images/trashbolt-footer.png' %}">
+        </div>
+
+        <div class="flex flex-col items-center md:items-end gap-gutter-sm text-center md:text-right">
+          <div class="flex flex-wrap items-center justify-center gap-gutter-lg">
+            <a class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+              href="{% url 'privacy' %}">
+              <span>Privacy Policy</span>
+            </a>
+
+            <a class="font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+              href="{% url 'terms' %}">
+              <span>Terms &amp; Conditions</span>
+            </a>
+          </div>
+
+          <p class="font-label text-label-sm text-on-surface-variant">
+            © 2026 Trashbolt. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/shared/core.js' %}"></script>
+  <script src="{% static 'js/shared/ui.js' %}"></script>
+  <script src="{% static 'js/shared/skeleton.js' %}"></script>
+  <script src="{% static 'js/pages/landing.js' %}"></script>
+{% endblock %}

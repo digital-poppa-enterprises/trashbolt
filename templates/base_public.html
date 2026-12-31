@@ -1,0 +1,83 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html{% block html_class %}{% endblock %} lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>{% block title %}Trashbolt | Waste collection made simple{% endblock %}</title>
+  {% block meta_tags %}
+  <meta name="description" content="{% block meta_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}">
+  <meta name="author" content="Trashbolt">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{% block meta_title %}Trashbolt | Waste collection made simple{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}">
+  <meta property="og:image" content="{% if request %}{{ request.scheme }}://{{ request.get_host }}{% endif %}{% static 'images/trashbolt-hero.png' %}">
+  {% if request %}
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  {% endif %}
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block twitter_title %}Trashbolt | Waste collection made simple{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}Book reliable waste collection in Owerri. Choose instant, scheduled, or monthly Trashbolt collection services.{% endblock %}">
+  <meta name="twitter:image" content="{% if request %}{{ request.scheme }}://{{ request.get_host }}{% endif %}{% static 'images/trashbolt-hero.png' %}">
+  {% if request %}
+  <meta name="twitter:url" content="{{ request.build_absolute_uri }}">
+  {% endif %}
+  {% endblock %}
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+    crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <link href="{% static 'css/normalize.css' %}" rel="stylesheet">
+  <link href="{% static 'css/small.css' %}" rel="stylesheet">
+  <link href="{% static 'css/large.css' %}" rel="stylesheet">
+
+  <link href="{% static 'images/trashbolt-favicon.ico' %}" rel="icon" type="image/x-icon">
+  <link href="{% static 'images/trashbolt-favicon.png' %}" rel="apple-touch-icon">
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body
+  class="{% block body_class %}bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}"
+  data-page="{% block page_name %}{% endblock %}">
+
+  <div aria-hidden="true" class="tb-startup-screen" id="tb-startup-screen">
+    <div class="tb-startup-screen__content" role="status" aria-live="polite">
+      <img alt="" class="tb-startup-screen__icon" src="{% static 'images/trashbolt-app-icon.png' %}">
+      <span class="tb-startup-screen__message">Getting Trashbolt ready</span>
+      <span aria-hidden="true" class="tb-startup-screen__loader"></span>
+    </div>
+  </div>
+
+  {% block content %}{% endblock %}
+
+  {% if whatsapp_support_number %}
+    <a aria-label="Chat with Trashbolt support on WhatsApp"
+      aria-describedby="tb-whatsapp-support-instructions"
+      class="tb-whatsapp-support"
+      draggable="false"
+      href="https://wa.me/{{ whatsapp_support_number }}?text={{ whatsapp_support_message|urlencode }}"
+      rel="noopener noreferrer" target="_blank" title="WhatsApp">
+      <i aria-hidden="true" class="bi bi-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+    <span class="visually-hidden" id="tb-whatsapp-support-instructions">Drag to reposition. With the link focused, use arrow keys to move it; hold Shift for larger moves.</span>
+  {% endif %}
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    crossorigin="anonymous"></script>
+  <script src="{% static 'js/shared/back-navigation.js' %}"></script>
+  <script src="{% static 'js/shared/support-position.js' %}"></script>
+  {% block page_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,160 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Verify Your Email{% endblock %}
+{% block meta_title %}Trashbolt | Verify Your Email{% endblock %}
+{% block meta_description %}Verify your Trashbolt account with your email security code.{% endblock %}
+{% block og_description %}Verify your Trashbolt account with your email security code.{% endblock %}
+{% block twitter_title %}Trashbolt | Verify Your Email{% endblock %}
+{% block twitter_description %}Verify your Trashbolt account with your email security code.{% endblock %}
+{% block page_name %}otp{% endblock %}
+{% block content %}
+  <div
+    class="tb-auth-shell flex flex-col items-center justify-center px-7 sm:px-gutter-lg py-gutter-sm sm:py-gutter-md">
+    <main class="tb-auth-main w-full max-w-md mx-auto flex flex-col items-center gap-1.5">
+      <a aria-label="Trashbolt home"
+        class="inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+        href="/">
+        <img alt="Trashbolt" class="tb-auth-logo h-[72px] sm:h-20 w-auto object-contain"
+          src="{% static 'images/trashbolt-navbar.png' %}">
+      </a>
+      
+      <section aria-labelledby="otp-heading"
+        class="tb-auth-card w-full bg-background border border-outline rounded-lg p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md"
+        id="otp-card">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span
+              class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md"
+              id="auth-mode-badge">
+              Account Verification
+            </span>
+          </div>
+
+          <h1 class="font-headline text-headline-md text-on-surface text-balance pt-1" id="otp-heading">
+            Verify your email.
+          </h1>
+
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            We've sent a six-digit verification code to <span class="font-label text-on-surface"
+              id="masked-email">{{ masked_email }}</span>.
+          </p>
+        </div>
+        
+        <form action="{% url 'accounts:otp' %}" class="flex flex-col gap-3" id="otp-form" method="post" novalidate="">
+          {% csrf_token %}
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" id="otp-group-label">
+              Verification Code
+            </span>
+
+            <div aria-labelledby="otp-group-label" class="grid grid-cols-6 gap-gutter-sm" role="group">
+              <input aria-label="Digit 1" autocomplete="one-time-code"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_1" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_1.value|default_if_none:'' }}">
+
+              <input aria-label="Digit 2"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_2" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_2.value|default_if_none:'' }}">
+
+              <input aria-label="Digit 3"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_3" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_3.value|default_if_none:'' }}">
+
+              <input aria-label="Digit 4"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_4" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_4.value|default_if_none:'' }}">
+
+              <input aria-label="Digit 5"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_5" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_5.value|default_if_none:'' }}">
+
+              <input aria-label="Digit 6"
+                class="otp-digit w-full min-h-[44px] sm:min-h-[48px] text-center font-headline text-headline-md text-on-surface bg-surface border border-outline rounded-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none tabular-nums"
+                inputmode="numeric" maxlength="1" name="digit_6" pattern="[0-9]" required="" type="text"
+                value="{{ form.digit_6.value|default_if_none:'' }}">
+            </div>
+            <p
+              class="{% if form.errors %}font-label text-label-sm text-error text-pretty{% else %}hidden font-label text-label-sm text-error text-pretty{% endif %}"
+              id="otp-error" role="alert">
+              {% for error in form.non_field_errors %}{{ error }} {% endfor %}
+              {% for field in form %}{% for error in field.errors %}{{ error }} {% endfor %}{% endfor %}
+            </p>
+
+            <p aria-live="polite"
+              class="{% if messages %}font-label text-label-sm text-primary text-pretty{% else %}hidden font-label text-label-sm text-primary text-pretty{% endif %}"
+              id="otp-status" role="status">{% for message in messages %}{{ message }}{% endfor %}</p>
+          </div>
+
+          <div class="pt-1">
+            <button
+              class="tb-cta w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg rounded-md text-on-primary font-label text-title-md text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              id="otp-submit" type="submit">
+              <i aria-hidden="true" class="bi bi-arrow-repeat tb-spin hidden text-lg" id="otp-spinner"></i>
+              <span id="otp-btn-text">Verify and Continue</span>
+            </button>
+          </div>
+        </form>
+
+        <p class="tb-demo-note" id="otp-expiry" role="note"
+          data-expiry-seconds="{{ otp_expiry_seconds|default:0 }}">
+          {% if otp_expiry_seconds %}
+            Enter the six-digit code sent to your email. The code expires in
+            <strong id="otp-expiry-countdown">{{ otp_expiry_seconds }} seconds</strong>.
+          {% else %}
+            The verification code has expired. Request a new code.
+          {% endif %}
+        </p>
+
+        <div class="flex flex-col items-center text-center gap-1">
+          <div class="flex flex-wrap items-center justify-center gap-gutter-xs">
+            <span class="font-body text-body-md text-on-surface-variant">Didn't receive a code?</span>
+            
+            <form action="{% url 'accounts:otp_resend' %}" method="post">
+              {% csrf_token %}
+              <button
+                class="font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm disabled:text-on-surface-variant disabled:no-underline disabled:cursor-not-allowed"
+                id="resend-btn" type="submit"
+                data-resend-seconds="{{ otp_resend_seconds|default:0 }}"
+                {% if otp_resend_seconds and otp_resend_seconds > 0 %}disabled{% endif %}>
+                <span id="resend-text">
+                  {% if otp_resend_seconds and otp_resend_seconds > 0 %}
+                    Resend in <strong id="resend-countdown">{{ otp_resend_seconds }} seconds</strong>
+                  {% else %}
+                    Resend Code
+                  {% endif %}
+                </span>
+              </button>
+            </form>
+          </div>
+
+          <a class="inline-flex items-center justify-center min-h-[32px] font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+            href="{% url 'accounts:login' %}" id="change-email-link">
+            <span>Change Email</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="tb-auth-legal w-full max-w-md mx-auto flex flex-wrap items-center justify-center gap-gutter-lg pt-5 sm:pt-6">
+      <a class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+        href="{% url 'privacy' %}">
+        <span>Privacy Policy</span>
+      </a>
+
+      <a class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+        href="{% url 'terms' %}">
+        <span>Terms &amp; Conditions</span>
+      </a>
+    </footer>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script type="module" src="{% static 'js/accounts/otp.mjs' %}"></script>
+{% endblock %}

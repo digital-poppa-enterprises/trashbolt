@@ -1,0 +1,11 @@
+Hello {{ full_name }},
+
+{% if is_signup %}Use this one-time code to verify your email and finish creating your Trashbolt account:{% else %}Use this one-time code to sign in to your Trashbolt account:{% endif %}
+
+{{ code }}
+
+This code expires in 10 minutes.
+For your security, never share this code with anyone. Trashbolt will never ask you to share it.
+If you didn't request this code, you can ignore this email.
+
+Trashbolt Support

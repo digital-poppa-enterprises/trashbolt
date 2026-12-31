@@ -1,0 +1,124 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Terms & Conditions{% endblock %}
+{% block meta_title %}Trashbolt | Terms & Conditions{% endblock %}
+{% block meta_description %}Read the terms that govern Trashbolt accounts, waste collection bookings, payments and cancellations.{% endblock %}
+{% block og_description %}Terms governing use of the Trashbolt waste collection service.{% endblock %}
+{% block twitter_title %}Trashbolt | Terms & Conditions{% endblock %}
+{% block twitter_description %}Terms governing use of the Trashbolt waste collection service.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased{% endblock %}
+{% block page_name %}terms{% endblock %}
+
+{% block content %}
+<header class="sticky top-0 z-40 bg-surface border-b border-outline">
+  <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-[72px] md:h-24 flex items-center justify-between gap-gutter-md">
+    <a aria-label="Trashbolt home"
+      class="inline-flex items-center shrink-0 py-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+      href="{% if request.user.is_authenticated %}{% url 'home:home' %}{% else %}{% url 'landing' %}{% endif %}">
+      <img alt="Trashbolt" class="h-12 lg:h-16 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+    </a>
+    <a class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded-md text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      href="{% if request.user.is_authenticated %}{% url 'home:home' %}{% else %}{% url 'landing' %}{% endif %}">
+      <span>{% if request.user.is_authenticated %}Back to app{% else %}Back to home{% endif %}</span>
+    </a>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-page-margin md:px-gutter-lg py-section md:py-20">
+  <div class="flex flex-col gap-gutter-sm pb-gutter-xl border-b border-outline">
+    <p class="font-label text-label-md uppercase tracking-widest text-primary">Legal information</p>
+    <h1 class="font-headline text-headline-lg text-on-surface">Terms &amp; Conditions</h1>
+    <p class="font-body text-body-md text-on-surface-variant"><strong>Effective date:</strong> 29 December 2026</p>
+    <p class="font-body text-body-md text-on-surface-variant"><strong>Last updated:</strong> 29 December 2026</p>
+  </div>
+
+  <article class="pt-gutter-xl flex flex-col gap-gutter-xl">
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">1. Agreement</h2>
+      <p class="font-body text-body-md text-on-surface-variant">These Terms govern access to and use of Trashbolt's website and waste collection booking service. By creating an account, making a booking or using the service, you agree to these Terms and the Privacy Policy.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">2. Eligibility and account responsibility</h2>
+      <p class="font-body text-body-md text-on-surface-variant">You must be at least 18 years old or have the authority of a parent or lawful guardian. You must provide accurate account and booking information and keep your email, verification codes and account access secure. You are responsible for activity submitted through your account unless you promptly report unauthorised use.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">3. Trashbolt services</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Trashbolt may offer instant, scheduled or monthly waste collection in selected routes. Availability, dates, time windows and prices are confirmed or displayed when you book. A displayed route or schedule is not a guarantee until payment confirmation and the applicable booking status is shown in your account.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">4. Booking information</h2>
+      <p class="font-body text-body-md text-on-surface-variant">You must provide a complete collection address and accurate instructions sufficient for the collection team to locate and access the waste. You must not submit another person's address or data without authority and must update the booking or saved address if details change.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">5. Waste accepted</h2>
+      <p class="font-body text-body-md text-on-surface-variant">The service is for ordinary non-hazardous waste that can reasonably be collected under the selected plan. You must not place hazardous, medical, chemical, explosive, flammable, infectious, radioactive, toxic, sharp or otherwise prohibited material for collection. If an item is uncertain, ask Trashbolt support before booking.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">6. Prices and payment</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Prices are shown in Nigerian naira and should be reviewed before payment. A payment is initiated through Paystack and a booking is not confirmed merely because checkout opened. Confirmation depends on successful verification of the Paystack transaction, correct amount and currency, and recorded booking status.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">7. Cancellations and rescheduling</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Cancellation or rescheduling may be limited by booking status, route, scheduling lead time and collection progress. Request changes through Trashbolt support or the options shown in your account. Once a team has been assigned or collection work has started, cancellation or rescheduling may not be possible or may attract an agreed fee.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">8. Refunds</h2>
+      <p class="font-body text-body-md text-on-surface-variant">No refund is guaranteed until the circumstances are reviewed. Refunds may apply to a duplicate or failed payment, a cancelled booking not yet assigned or a validated service failure. Refund decisions are based on the verified payment record and the work already performed. Approved refunds are returned by the original or another lawful and verifiable payment method and may take time to reflect because of the provider or bank.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">9. Booking status and performance</h2>
+      <p class="font-body text-body-md text-on-surface-variant">The app may show status updates such as request received, confirmed, team assigned, waste collected and completed. Collection dates and time windows remain subject to reasonable route, traffic, safety, weather, access and operational changes. Trashbolt will provide updates through the account or support channels where reasonably possible.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">10. Customer duties</h2>
+      <ul class="font-body text-body-md text-on-surface-variant flex flex-col gap-gutter-xs ps-5">
+        <li>Make the collection point safe and accessible at the agreed time.</li>
+        <li>Secure pets and provide reasonable access instructions.</li>
+        <li>Do not mislabel waste or conceal prohibited materials.</li>
+        <li>Do not use the service for unlawful, abusive or fraudulent activity.</li>
+        <li>Do not interfere with, reverse engineer or disrupt the website or payment process.</li>
+      </ul>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">11. Suspension and termination</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Trashbolt may suspend or close an account, reject a booking or withhold or cancel a service where reasonably necessary to prevent fraud, address non-payment, protect people or property, comply with law or investigate misuse. We may preserve or delete records in accordance with the Privacy Policy and applicable law.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">12. Intellectual property</h2>
+      <p class="font-body text-body-md text-on-surface-variant">The Trashbolt name, software, brand assets and content are protected by applicable intellectual property laws. No right is granted to copy, modify, distribute or commercially exploit them except as permitted by law or written authorisation.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">13. Liability</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Nothing in these Terms excludes liability that cannot lawfully be excluded. Subject to that, Trashbolt is not responsible for loss caused by inaccurate customer information, prohibited waste, inaccessible premises, events outside reasonable control or unauthorised activity on your account. To the extent permitted by law, liability for any valid claim is limited to the amount paid for the affected booking.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">14. Privacy and data protection</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Use of the service is subject to the <a class="text-primary underline" href="{% url 'privacy' %}">Privacy Policy</a>, which explains data collected, purposes, processing bases, retention, security, processor sharing and your rights under Nigeria's data protection framework.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">15. Support and complaints</h2>
+      <p class="font-body text-body-md text-on-surface-variant">Contact Trashbolt through the WhatsApp support link shown on the website. Include your booking reference and the nature of the issue. Avoid sending passwords or payment card details. We will attempt to resolve complaints fairly and promptly.</p>
+    </section>
+
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-lg text-on-surface">16. Governing law and changes</h2>
+      <p class="font-body text-body-md text-on-surface-variant">These Terms are governed by the laws of the Federal Republic of Nigeria, subject to mandatory consumer and data protection rights. We may update these Terms; material changes will be highlighted on the website or in the app. Continued use after an effective change constitutes acceptance to the extent permitted by law.</p>
+    </section>
+  </article>
+</main>
+{% endblock %}

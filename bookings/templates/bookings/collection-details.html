@@ -1,0 +1,678 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Book a Collection{% endblock %}
+{% block meta_title %}Trashbolt | Book a Collection{% endblock %}
+{% block meta_description %}Submit a waste collection request with Trashbolt.{% endblock %}
+{% block og_description %}Submit a waste collection request with Trashbolt.{% endblock %}
+{% block twitter_title %}Trashbolt | Book a Collection{% endblock %}
+{% block twitter_description %}Submit a waste collection request with Trashbolt.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}
+{% block page_name %}collection-details{% endblock %}
+{% block content %}
+  <div class="min-h-[884px] flex flex-col lg:flex-row">
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 bg-surface border-r border-outline z-30">
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-xl">
+        <a aria-label="Trashbolt Home" class="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'home:home' %}">
+          <img alt="Trashbolt" class="h-10 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+        </a>
+      </div>
+      <nav aria-label="Application navigation" class="flex-1 px-gutter-md flex flex-col gap-gutter-xs">
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="home" href="{% url 'home:home' %}">
+          <i aria-hidden="true" class="bi bi-house-door text-xl"></i><span>Home</span>
+        </a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="services" href="{% url 'services:services' %}">
+          <i aria-hidden="true" class="bi bi-grid text-xl"></i><span>Services</span>
+        </a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="profile" href="{% url 'mytrashbolt:profile' %}">
+          <i aria-hidden="true" class="bi bi-person text-xl"></i><span>MyTrashbolt</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="bg-surface lg:bg-transparent">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-gutter-md">
+          <a aria-label="Trashbolt Home" class="lg:hidden inline-flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:home' %}">
+            <img alt="Trashbolt" class="h-9 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+          </a>
+          <div class="hidden lg:block"></div>
+          <a aria-label="{% if notification_unread_count %}Notifications ({{ notification_unread_count }} unread){% else %}Notifications{% endif %}"
+            class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:notifications' %}">
+            <i aria-hidden="true" class="bi {% if notification_unread_count %}bi-bell-fill{% else %}bi-bell{% endif %} text-xl"></i>
+            {% if notification_unread_count %}
+              <span aria-hidden="true" class="notification-badge bg-primary text-on-primary">{% if notification_unread_count > 99 %}99+{% else %}{{ notification_unread_count }}{% endif %}</span>
+            {% endif %}
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <section class="flex flex-col gap-gutter-sm">
+          <a aria-label="Back" data-history-back class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface hover:bg-primary-container hover:text-primary"
+            href="{% url 'services:services' %}">
+            <i aria-hidden="true" class="bi bi-arrow-left text-2xl leading-none"></i>
+          </a>
+          <h1 class="font-headline text-headline-lg text-on-surface">Book a Collection</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Choose a route and enter the details for your collection.
+          </p>
+        </section>
+
+        <form action="{% url 'bookings:create' %}"
+          class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm"
+          data-service-instant="{{ service_ids.instant }}"
+          data-service-scheduled="{{ service_ids.scheduled }}"
+          data-service-monthly="{{ service_ids.monthly }}"
+          data-scheduled-unit-price="{{ service_prices.scheduled }}"
+          data-scheduled-weekdays="{{ available_weekdays|join:',' }}"
+          data-scheduled-route-weekdays="{{ scheduled_route_weekdays }}"
+          data-scheduled-unavailable-dates="{{ unavailable_scheduled_dates }}"
+          id="collection-booking-form" method="post">
+          {% csrf_token %}
+          {% if form.non_field_errors %}
+            <div class="rounded-md bg-error-container p-gutter-md text-on-error-container" role="alert">
+              {{ form.non_field_errors }}
+            </div>
+          {% endif %}
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="font-label text-label-md text-on-surface" for="{{ form.service.id_for_label }}">{{ form.service.label }}</label>
+            {{ form.service }}
+            {% for error in form.service.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+            <p class="font-body text-body-sm text-on-surface-variant" aria-live="polite" id="service-model-summary">
+              {% if selected_service_code == "instant" %}Earliest available pickup, usually next day. Timing depends on route capacity.
+              {% elif selected_service_code == "scheduled" %}Choose 1–3 pickup dates on the weekday assigned to your selected route. ₦{{ service_prices.scheduled }} per pickup.
+              {% elif selected_service_code == "monthly" %}Four weekly pickups on your route day. Choose Morning or Evening for each pickup.
+              {% endif %}
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="font-label text-label-md text-on-surface" for="{{ form.collection_route.id_for_label }}">{{ form.collection_route.label }}</label>
+            {{ form.collection_route }}
+            {% for error in form.collection_route.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+            <p class="font-body text-body-sm text-on-surface-variant">Choose the route covering your address.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="font-label text-label-md text-on-surface" for="{{ form.collection_address.id_for_label }}">{{ form.collection_address.label }}</label>
+              {% if form.saved_address.field.queryset %}
+                <label class="font-label text-label-sm text-on-surface-variant" for="{{ form.saved_address.id_for_label }}">({{ form.saved_address.label }})</label>
+              {% endif %}
+            </div>
+            {% if form.saved_address.field.queryset %}
+              <select class="w-full min-h-[48px] px-gutter-md rounded-md bg-background text-on-surface border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" id="id_saved_address" name="saved_address">
+                <option value="">Choose a saved address</option>
+                {% for address in form.saved_address.field.queryset %}
+                  <option value="{{ address.pk }}" data-address="{{ address.display_address }}" {% if form.saved_address.value == address.pk|stringformat:'s' %}selected{% endif %}>{{ address.label|default:"Saved address" }} — {{ address.display_address }}</option>
+                {% endfor %}
+              </select>
+              {% for error in form.saved_address.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="font-body text-body-sm text-on-surface-variant">Selecting one fills the address field.</p>
+            {% endif %}
+            {{ form.collection_address }}
+            {% for error in form.collection_address.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm {% if selected_service_code != 'scheduled' %}hidden{% endif %}" data-scheduled-fields>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="font-label text-label-md text-on-surface" for="{{ form.scheduled_pickup_count.id_for_label }}">{{ form.scheduled_pickup_count.label }}</label>
+              {{ form.scheduled_pickup_count }}
+              {% for error in form.scheduled_pickup_count.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="font-body text-body-sm text-on-surface-variant" id="scheduled-availability">
+                Select a route first. Scheduled pickup days are Tuesday for New Owerri / Works Layout, Thursday for Ikenegbu / Aladinma, and Friday for Douglas Road / Tetlow / Relief Market. Dates must be at least two days ahead and within the next 30 days.
+              </p>
+              <p aria-live="polite" class="font-body text-body-sm text-on-surface-variant" id="scheduled-price-estimate">
+                ₦{{ service_prices.scheduled }} per pickup. Select a frequency to see the estimated total.
+              </p>
+            </div>
+            {% for date_field, slot_field in scheduled_pickup_fields %}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md hidden" data-scheduled-pickup="{{ forloop.counter }}">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="font-label text-label-md text-on-surface" for="{{ date_field.id_for_label }}">{{ date_field.label }}</label>
+                  {{ date_field }}
+                  {% for error in date_field.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label class="font-label text-label-md text-on-surface" for="{{ slot_field.id_for_label }}">{{ slot_field.label }}</label>
+                  {{ slot_field }}
+                  {% for error in slot_field.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md {% if selected_service_code != 'monthly' %}hidden{% endif %}" data-monthly-time-slots>
+            {% for slot_field in monthly_slot_fields %}
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="font-label text-label-md text-on-surface" for="{{ slot_field.id_for_label }}">{{ slot_field.label }}</label>
+                {{ slot_field }}
+                {% for error in slot_field.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label class="font-label text-label-md text-on-surface" for="{{ form.instructions.id_for_label }}">{{ form.instructions.label }}</label>
+            {{ form.instructions }}
+            {% for error in form.instructions.errors %}<p class="font-label text-label-sm text-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Regular household trash only. No drainage, construction, bulky, or hazardous waste.
+          </p>
+
+          <button class="tb-cta inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md text-on-primary font-label text-title-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            type="submit">Submit Collection Request</button>
+        </form>
+      </main>
+    </div>
+
+    <nav aria-label="Bottom navigation" class="tb-mobile-nav lg:hidden">
+      <a class="tb-mobile-nav__item" data-nav-key="home" href="{% url 'home:home' %}"><i aria-hidden="true" class="bi bi-house-door"></i><span>Home</span></a>
+      <a class="tb-mobile-nav__item" data-nav-key="services" href="{% url 'services:services' %}"><i aria-hidden="true" class="bi bi-grid"></i><span>Services</span></a>
+      <a class="tb-mobile-nav__item" data-nav-key="profile" href="{% url 'mytrashbolt:profile' %}"><i aria-hidden="true" class="bi bi-person"></i><span>MyTrashbolt</span></a>
+    </nav>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/shared/core.js' %}"></script>
+  <script src="{% static 'js/shared/ui.js' %}"></script>
+  <script>
+    (function () {
+      var bookingForm = document.getElementById("collection-booking-form");
+      var service = document.getElementById("id_service");
+      var routeSelect = document.getElementById("id_collection_route");
+      var scheduledGroup = document.querySelector("[data-scheduled-fields]");
+      var pickupCount = document.getElementById("id_scheduled_pickup_count");
+      var scheduledRows = document.querySelectorAll("[data-scheduled-pickup]");
+      var scheduledPriceEstimate = document.getElementById("scheduled-price-estimate");
+      var monthlySlotsGroup = document.querySelector("[data-monthly-time-slots]");
+      var serviceSummary = document.getElementById("service-model-summary");
+
+      if (bookingForm && service && routeSelect && scheduledGroup && pickupCount && scheduledPriceEstimate && monthlySlotsGroup && serviceSummary) {
+        var scheduledUnitPrice = Number(bookingForm.dataset.scheduledUnitPrice.replace(/,/g, ""));
+        var adminAvailableWeekdays = bookingForm.dataset.scheduledWeekdays
+          .split(",")
+          .filter(Boolean)
+          .map(Number);
+        var unavailableScheduledDates = new Set(
+          bookingForm.dataset.scheduledUnavailableDates.split(",").filter(Boolean)
+        );
+        var scheduledRouteWeekdays = {};
+        bookingForm.dataset.scheduledRouteWeekdays
+          .split(",")
+          .filter(Boolean)
+          .forEach(function (entry) {
+            var parts = entry.split(":");
+            scheduledRouteWeekdays[parts[0]] = Number(parts[1]);
+          });
+        var weekdayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        var availableWeekdays = [];
+        var scheduledDateInputs = bookingForm.querySelectorAll('input[name^="scheduled_date_"]');
+        var scheduledAvailability = document.getElementById("scheduled-availability");
+        var scheduledWeekdaySummary = Object.keys(scheduledRouteWeekdays).map(function (routeValue) {
+          var option = Array.prototype.find.call(routeSelect.options, function (candidate) {
+            return candidate.value === routeValue;
+          });
+          return weekdayNames[scheduledRouteWeekdays[routeValue]] + " — " +
+            (option ? option.text : routeValue);
+        }).join("; ");
+        var scheduledAvailabilityText =
+          "Select a route first. Scheduled pickup days are " + scheduledWeekdaySummary +
+          ". Dates must be at least two days ahead and within the next 30 days.";
+        var scheduledSummary =
+          "Choose 1–3 pickup dates on the weekday assigned to your selected route. ₦" +
+          bookingForm.dataset.scheduledUnitPrice + " per pickup.";
+        var refreshScheduledCalendars = [];
+        var serviceDetails = [
+          {
+            id: bookingForm.dataset.serviceInstant,
+            summary: "Earliest available pickup, usually next day. Timing depends on route capacity.",
+            showScheduled: false,
+            showMonthlySlots: false,
+          },
+          {
+            id: bookingForm.dataset.serviceScheduled,
+            summary: scheduledSummary,
+            showScheduled: true,
+            showMonthlySlots: false,
+          },
+          {
+            id: bookingForm.dataset.serviceMonthly,
+            summary: "Four weekly pickups on your route day. Choose Morning or Evening for each pickup.",
+            showScheduled: false,
+            showMonthlySlots: true,
+          },
+        ];
+
+        function getSelectedRouteSchedule() {
+          var weekday = scheduledRouteWeekdays[routeSelect.value];
+          if (typeof weekday !== "number") return null;
+          var option = routeSelect.options[routeSelect.selectedIndex];
+          return {
+            weekday: weekday,
+            weekdayName: weekdayNames[weekday],
+            routeName: option ? option.text : routeSelect.value,
+          };
+        }
+
+        function clearScheduledDateSelections() {
+          scheduledDateInputs.forEach(function (field) {
+            field.value = "";
+            field.setCustomValidity("");
+            var picker = field.closest(".tb-scheduled-date-picker");
+            var trigger = picker && picker.querySelector(".tb-scheduled-date-picker__trigger");
+            if (trigger) trigger.textContent = "Choose date";
+          });
+        }
+
+        function updateScheduledRouteAvailability() {
+          var routeSchedule = getSelectedRouteSchedule();
+          availableWeekdays = [];
+          if (routeSchedule && adminAvailableWeekdays.indexOf(routeSchedule.weekday) !== -1) {
+            availableWeekdays = [routeSchedule.weekday];
+            scheduledAvailabilityText = routeSchedule.routeName + " pickups are available only on " +
+              routeSchedule.weekdayName + "s. Choose dates at least two days ahead and within the next 30 days.";
+            scheduledSummary = "Choose 1–3 pickup dates on " + routeSchedule.weekdayName +
+              " for " + routeSchedule.routeName + ". ₦" +
+              bookingForm.dataset.scheduledUnitPrice + " per pickup.";
+          } else if (routeSchedule) {
+            scheduledAvailabilityText = "Scheduled pickups for " + routeSchedule.routeName +
+              " are currently unavailable.";
+            scheduledSummary = "Scheduled pickups for this route are currently unavailable.";
+          } else {
+            scheduledAvailabilityText =
+              "Select a route first. Scheduled pickup days are " + scheduledWeekdaySummary +
+              ". Dates must be at least two days ahead and within the next 30 days.";
+            scheduledSummary =
+              "Choose 1–3 pickup dates on the weekday assigned to your selected route. ₦" +
+              bookingForm.dataset.scheduledUnitPrice + " per pickup.";
+          }
+
+          var scheduledDetails = serviceDetails.find(function (item) {
+            return item.id === bookingForm.dataset.serviceScheduled;
+          });
+          scheduledDetails.summary = scheduledSummary;
+          if (scheduledAvailability) scheduledAvailability.textContent = scheduledAvailabilityText;
+          if (service.value === bookingForm.dataset.serviceScheduled) {
+            serviceSummary.textContent = scheduledSummary;
+          }
+          scheduledDateInputs.forEach(validateScheduledDate);
+          refreshScheduledCalendars.forEach(function (refreshCalendar) {
+            refreshCalendar();
+          });
+        }
+
+        function validateScheduledDate(field) {
+          var row = field.closest("[data-scheduled-pickup]");
+          if (!field.value || service.value !== bookingForm.dataset.serviceScheduled ||
+              (row && row.classList.contains("hidden"))) {
+            field.setCustomValidity(field.required && !field.value ? "Choose a pickup date." : "");
+            return;
+          }
+          if (field.dataset.scheduledMin && field.value < field.dataset.scheduledMin) {
+            field.setCustomValidity("Scheduled pickups must be booked at least two days ahead.");
+            return;
+          }
+          if (field.dataset.scheduledMax && field.value > field.dataset.scheduledMax) {
+            field.setCustomValidity("Choose a scheduled pickup date within the next 30 days.");
+            return;
+          }
+          var selectedDate = new Date(field.value + "T00:00:00");
+          if (isNaN(selectedDate.getTime()) || toIsoDate(selectedDate) !== field.value) {
+            field.setCustomValidity("Choose a valid date from the calendar.");
+            return;
+          }
+          if (unavailableScheduledDates.has(field.value)) {
+            field.setCustomValidity("This date is unavailable for scheduled pickup.");
+            return;
+          }
+          var weekday = (selectedDate.getDay() + 6) % 7;
+          if (availableWeekdays.indexOf(weekday) === -1) {
+            var routeSchedule = getSelectedRouteSchedule();
+            if (routeSchedule && adminAvailableWeekdays.indexOf(routeSchedule.weekday) === -1) {
+              field.setCustomValidity("Scheduled pickups for this route are currently unavailable.");
+            } else {
+              field.setCustomValidity(routeSchedule
+                ? "Scheduled pickups for " + routeSchedule.routeName + " are only available on " +
+                  routeSchedule.weekdayName + "."
+                : "Choose a collection route before choosing pickup dates.");
+            }
+            return;
+          }
+          field.setCustomValidity("");
+        }
+
+        function parseIsoDate(value) {
+          var parts = value.split("-").map(Number);
+          return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function toIsoDate(date) {
+          return date.getFullYear() + "-" +
+            String(date.getMonth() + 1).padStart(2, "0") + "-" +
+            String(date.getDate()).padStart(2, "0");
+        }
+
+        function isValidIsoDate(value) {
+          var date = parseIsoDate(value);
+          return !isNaN(date.getTime()) && toIsoDate(date) === value;
+        }
+
+        function initializeScheduledDatePicker(field) {
+          var minDateValue = field.getAttribute("min");
+          var maxDateValue = field.getAttribute("max");
+          field.dataset.scheduledMin = minDateValue;
+          field.dataset.scheduledMax = maxDateValue;
+          field.type = "text";
+          field.readOnly = true;
+          field.setAttribute("placeholder", "Choose an available date");
+          field.setAttribute("aria-haspopup", "dialog");
+
+          var picker = document.createElement("div");
+          picker.className = "tb-scheduled-date-picker";
+          field.parentNode.insertBefore(picker, field);
+          picker.appendChild(field);
+
+          var trigger = document.createElement("button");
+          trigger.type = "button";
+          trigger.className = "tb-scheduled-date-picker__trigger";
+          trigger.textContent = "Choose date";
+          trigger.setAttribute("aria-label", "Open pickup date calendar");
+          picker.appendChild(trigger);
+
+          var panel = document.createElement("div");
+          panel.className = "tb-scheduled-date-picker__panel";
+          panel.id = "scheduled-calendar-" + field.id;
+          panel.hidden = true;
+          panel.setAttribute("role", "dialog");
+          panel.setAttribute("aria-label", "Choose an available pickup date");
+          picker.appendChild(panel);
+          field.setAttribute("aria-controls", panel.id);
+          trigger.setAttribute("aria-controls", panel.id);
+          trigger.setAttribute("aria-haspopup", "dialog");
+
+          var header = document.createElement("div");
+          header.className = "tb-scheduled-date-picker__header";
+          panel.appendChild(header);
+
+          var previous = document.createElement("button");
+          previous.type = "button";
+          previous.className = "tb-scheduled-date-picker__nav";
+          previous.textContent = "‹";
+          previous.setAttribute("aria-label", "Previous month");
+          header.appendChild(previous);
+
+          var monthLabel = document.createElement("span");
+          monthLabel.className = "tb-scheduled-date-picker__month";
+          monthLabel.setAttribute("aria-live", "polite");
+          header.appendChild(monthLabel);
+
+          var next = document.createElement("button");
+          next.type = "button";
+          next.className = "tb-scheduled-date-picker__nav";
+          next.textContent = "›";
+          next.setAttribute("aria-label", "Next month");
+          header.appendChild(next);
+
+          var grid = document.createElement("div");
+          grid.className = "tb-scheduled-date-picker__grid";
+          grid.setAttribute("role", "group");
+          grid.setAttribute("aria-label", "Calendar days");
+          panel.appendChild(grid);
+
+          var weekdayLabels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+          weekdayLabels.forEach(function (label) {
+            var weekday = document.createElement("span");
+            weekday.className = "tb-scheduled-date-picker__weekday";
+            weekday.textContent = label;
+            weekday.setAttribute("aria-hidden", "true");
+            grid.appendChild(weekday);
+          });
+
+          var minimumDate = parseIsoDate(minDateValue);
+          var maximumDate = parseIsoDate(maxDateValue);
+          var cursorDate = isValidIsoDate(field.value)
+            ? parseIsoDate(field.value)
+            : minimumDate;
+          var monthCursor = new Date(cursorDate.getFullYear(), cursorDate.getMonth(), 1);
+          var dateFormat = new Intl.DateTimeFormat(undefined, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+            year: "numeric",
+          });
+
+          function renderMonth() {
+            monthLabel.textContent = new Intl.DateTimeFormat(undefined, {
+              month: "long",
+              year: "numeric",
+            }).format(monthCursor);
+            grid.querySelectorAll("button, .tb-scheduled-date-picker__empty")
+              .forEach(function (cell) { cell.remove(); });
+
+            var previousMonth = new Date(monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1);
+            var nextMonth = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1);
+            previous.disabled = previousMonth < new Date(minimumDate.getFullYear(), minimumDate.getMonth(), 1);
+            next.disabled = nextMonth > new Date(maximumDate.getFullYear(), maximumDate.getMonth(), 1);
+
+            var firstDayOffset = (new Date(monthCursor.getFullYear(), monthCursor.getMonth(), 1).getDay() + 6) % 7;
+            var daysInMonth = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 0).getDate();
+            for (var blank = 0; blank < firstDayOffset; blank += 1) {
+              var emptyCell = document.createElement("span");
+              emptyCell.className = "tb-scheduled-date-picker__empty";
+              emptyCell.setAttribute("aria-hidden", "true");
+              grid.appendChild(emptyCell);
+            }
+
+            for (var dayNumber = 1; dayNumber <= daysInMonth; dayNumber += 1) {
+              var date = new Date(monthCursor.getFullYear(), monthCursor.getMonth(), dayNumber);
+              var isoDate = toIsoDate(date);
+              var weekdayIndex = (date.getDay() + 6) % 7;
+              var dayButton = document.createElement("button");
+              dayButton.type = "button";
+              dayButton.className = "tb-scheduled-date-picker__day";
+              dayButton.textContent = String(dayNumber);
+              dayButton.setAttribute("aria-label", dateFormat.format(date));
+              var dateUnavailable = unavailableScheduledDates.has(isoDate);
+              dayButton.disabled = isoDate < minDateValue || isoDate > maxDateValue ||
+                availableWeekdays.indexOf(weekdayIndex) === -1 || dateUnavailable;
+              if (dateUnavailable) {
+                dayButton.setAttribute(
+                  "aria-label",
+                  dateFormat.format(date) + ", unavailable for scheduled pickup"
+                );
+                dayButton.title = "Unavailable for scheduled pickup";
+              }
+              if (field.value === isoDate && !dayButton.disabled) {
+                dayButton.classList.add("is-selected");
+                dayButton.setAttribute("aria-current", "date");
+              }
+              dayButton.addEventListener("click", function (selectedDate) {
+                return function () {
+                  field.value = selectedDate;
+                  trigger.textContent = selectedDate;
+                  validateScheduledDate(field);
+                  field.dispatchEvent(new Event("input", { bubbles: true }));
+                  field.dispatchEvent(new Event("change", { bubbles: true }));
+                  panel.hidden = true;
+                  field.setAttribute("aria-expanded", "false");
+                  trigger.setAttribute("aria-expanded", "false");
+                  trigger.focus();
+                };
+              }(isoDate));
+              grid.appendChild(dayButton);
+            }
+          }
+
+          refreshScheduledCalendars.push(function () {
+            if (!panel.hidden) renderMonth();
+          });
+
+          function openCalendar() {
+            if (panel.hidden) {
+              cursorDate = isValidIsoDate(field.value) ? parseIsoDate(field.value) : minimumDate;
+              monthCursor = new Date(cursorDate.getFullYear(), cursorDate.getMonth(), 1);
+              renderMonth();
+              panel.hidden = false;
+              field.setAttribute("aria-expanded", "true");
+              trigger.setAttribute("aria-expanded", "true");
+              var firstAvailableDate = grid.querySelector(".tb-scheduled-date-picker__day:not(:disabled)");
+              if (firstAvailableDate) firstAvailableDate.focus();
+            } else {
+              panel.hidden = true;
+              field.setAttribute("aria-expanded", "false");
+              trigger.setAttribute("aria-expanded", "false");
+            }
+          }
+
+          trigger.addEventListener("click", openCalendar);
+          field.addEventListener("click", openCalendar);
+          field.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              openCalendar();
+            }
+          });
+          previous.addEventListener("click", function () {
+            monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1);
+            renderMonth();
+          });
+          next.addEventListener("click", function () {
+            monthCursor = new Date(monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1);
+            renderMonth();
+          });
+          panel.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+              panel.hidden = true;
+              field.setAttribute("aria-expanded", "false");
+              trigger.setAttribute("aria-expanded", "false");
+              trigger.focus();
+            }
+          });
+          document.addEventListener("click", function (event) {
+            if (!picker.contains(event.target) && !panel.hidden) {
+              panel.hidden = true;
+              field.setAttribute("aria-expanded", "false");
+              trigger.setAttribute("aria-expanded", "false");
+            }
+          });
+
+          trigger.textContent = isValidIsoDate(field.value)
+            ? field.value
+            : "Choose date";
+          field.setAttribute("aria-expanded", "false");
+          trigger.setAttribute("aria-expanded", "false");
+          field.dataset.scheduledDate = "true";
+        }
+
+        function updateScheduledRows(clearHiddenValues) {
+          var count = parseInt(pickupCount.value, 10) || 0;
+          if (count) {
+            scheduledPriceEstimate.textContent = count + " pickup" + (count === 1 ? "" : "s") +
+              " · estimated total: ₦" + (scheduledUnitPrice * count).toLocaleString("en-NG") + ".";
+          } else {
+            scheduledPriceEstimate.textContent = "₦" + bookingForm.dataset.scheduledUnitPrice +
+              " per pickup. Select a frequency to see the estimated total.";
+          }
+          scheduledRows.forEach(function (row, index) {
+            var visible = index < count;
+            row.classList.toggle("hidden", !visible);
+            row.querySelectorAll("input, select").forEach(function (field) {
+              field.required = visible;
+              if (!visible && clearHiddenValues) field.value = "";
+              if (field.dataset.scheduledDate) validateScheduledDate(field);
+            });
+          });
+        }
+
+        function updateServiceFields(clearUnusedValues) {
+          var selected = serviceDetails.find(function (item) {
+            return item.id === service.value;
+          });
+          if (!selected) return;
+
+          scheduledGroup.classList.toggle("hidden", !selected.showScheduled);
+          monthlySlotsGroup.classList.toggle("hidden", !selected.showMonthlySlots);
+          pickupCount.required = selected.showScheduled;
+          serviceSummary.textContent = selected.summary;
+          var availabilityMessage = document.getElementById("scheduled-availability");
+          if (availabilityMessage) availabilityMessage.textContent = scheduledAvailabilityText;
+
+          scheduledRows.forEach(function (row) {
+            row.querySelectorAll("input, select").forEach(function (field) {
+              field.required = false;
+            });
+          });
+          updateScheduledRows(clearUnusedValues);
+
+          monthlySlotsGroup.querySelectorAll("select").forEach(function (slot) {
+            slot.required = selected.showMonthlySlots;
+          });
+
+          if (clearUnusedValues) {
+            if (!selected.showScheduled) pickupCount.value = "";
+            if (!selected.showScheduled) updateScheduledRows(true);
+            if (!selected.showMonthlySlots) {
+              monthlySlotsGroup.querySelectorAll("select").forEach(function (slot) {
+                slot.value = "";
+              });
+            }
+          }
+        }
+
+        service.addEventListener("change", function () {
+          updateServiceFields(true);
+        });
+        routeSelect.addEventListener("change", function () {
+          clearScheduledDateSelections();
+          updateScheduledRouteAvailability();
+        });
+        pickupCount.addEventListener("change", function () {
+          updateScheduledRows(true);
+        });
+        scheduledDateInputs.forEach(function (field) {
+          initializeScheduledDatePicker(field);
+          field.addEventListener("input", function () {
+            validateScheduledDate(field);
+          });
+          field.addEventListener("change", function () {
+            validateScheduledDate(field);
+          });
+        });
+        bookingForm.addEventListener("submit", function (event) {
+          if (service.value !== bookingForm.dataset.serviceScheduled) return;
+          var invalidDate = Array.prototype.find.call(scheduledDateInputs, function (field) {
+            validateScheduledDate(field);
+            return !field.checkValidity();
+          });
+          if (invalidDate) {
+            event.preventDefault();
+            invalidDate.reportValidity();
+          }
+        });
+        updateScheduledRouteAvailability();
+        updateServiceFields(false);
+      }
+
+      var select = document.getElementById("id_saved_address");
+      var address = document.getElementById("id_collection_address");
+      if (!select || !address) return;
+      select.addEventListener("change", function () {
+        var option = select.options[select.selectedIndex];
+        if (option && option.dataset.address) address.value = option.dataset.address;
+      });
+      if (select.value) {
+        var selected = select.options[select.selectedIndex];
+        if (selected && selected.dataset.address) address.value = selected.dataset.address;
+      }
+    }());
+  </script>
+{% endblock %}

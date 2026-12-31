@@ -1,0 +1,133 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Create Account{% endblock %}
+{% block meta_title %}Trashbolt | Create Account{% endblock %}
+{% block meta_description %}Create a Trashbolt account and book reliable waste collection in Owerri.{% endblock %}
+{% block og_description %}Create a Trashbolt account and book reliable waste collection in Owerri.{% endblock %}
+{% block twitter_title %}Trashbolt | Create Account{% endblock %}
+{% block twitter_description %}Create a Trashbolt account and book reliable waste collection in Owerri.{% endblock %}
+{% block page_name %}signup{% endblock %}
+{% block content %}
+  <div
+    class="tb-auth-shell flex flex-col items-center justify-center px-7 sm:px-gutter-lg py-gutter-sm sm:py-gutter-md">
+    
+    <main class="tb-auth-main w-full max-w-md mx-auto flex flex-col items-center gap-1.5">
+      <a aria-label="Trashbolt home"
+        class="inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+        href="/">
+        <img alt="Trashbolt" class="tb-auth-logo h-[72px] sm:h-20 w-auto object-contain"
+          src="{% static 'images/trashbolt-navbar.png' %}">
+      </a>
+
+      <section aria-labelledby="signup-heading"
+        class="tb-auth-card w-full bg-background border border-outline rounded-lg p-gutter-md sm:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex flex-col items-center text-center">
+          <h1 class="font-headline text-headline-md text-on-surface text-balance" id="signup-heading">
+            Create your Trashbolt account.
+          </h1>
+        </div>
+
+        <form action="{% url 'accounts:signup' %}" class="flex flex-col gap-3" id="signup-form" method="post"
+          novalidate="">
+          {% csrf_token %}
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-on-surface" for="full-name">
+              Full Name
+            </label>
+
+            <input aria-describedby="full-name-error" autocomplete="name"
+              class="w-full min-h-[44px] px-gutter-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              id="full-name" name="full_name" placeholder="Enter your full name"
+              value="{{ form.full_name.value|default_if_none:'' }}" required="" type="text">
+
+            <span
+              class="{% if form.full_name.errors %}font-label text-label-sm text-error{% else %}hidden font-label text-label-sm text-error{% endif %}"
+              id="full-name-error" role="alert">{{ form.full_name.errors.0 }}</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-on-surface" for="email-address">
+              Email Address
+            </label>
+
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="absolute left-gutter-md text-on-surface-variant pointer-events-none">
+                <i class="bi bi-envelope text-lg"></i>
+              </span>
+
+              <input aria-describedby="email-address-error" autocomplete="email"
+                class="w-full min-h-[44px] pl-11 pr-gutter-md rounded-md bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                id="email-address" inputmode="email" name="email" placeholder="name@example.com"
+                value="{{ form.email.value|default_if_none:'' }}" required=""
+                type="email">
+            </div>
+
+            <span
+              class="{% if form.email.errors %}font-label text-label-sm text-error{% else %}hidden font-label text-label-sm text-error{% endif %}"
+              id="email-address-error" role="alert">{{ form.email.errors.0 }}</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-on-surface" for="phone-number">
+              Phone Number
+            </label>
+
+            <div class="relative flex items-center">
+              <span aria-hidden="true"
+                class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-l-md bg-surface-variant border border-r-0 border-outline font-label text-label-md text-on-surface shrink-0">+234</span>
+             
+                <input aria-describedby="phone-number-error" autocomplete="tel-national"
+                class="w-full min-h-[44px] px-gutter-md rounded-r-md bg-surface text-on-surface placeholder:text-on-surface-variant border border-outline font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+                id="phone-number" inputmode="numeric" name="phone" placeholder="801 234 5678"
+                value="{{ form.phone.value|default_if_none:'' }}" required="" type="tel">
+            </div>
+
+            <span
+              class="{% if form.phone.errors %}font-label text-label-sm text-error{% else %}hidden font-label text-label-sm text-error{% endif %}"
+              id="phone-number-error" role="alert">{{ form.phone.errors.0 }}</span>
+          </div>
+
+          <div class="pt-1">
+            <button
+              class="tb-cta w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg rounded-md text-on-primary font-label text-title-md text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed"
+              id="signup-submit" type="submit">
+              <i aria-hidden="true" class="bi bi-arrow-repeat tb-spin hidden text-lg" id="signup-spinner"></i>
+              <span id="signup-btn-text">Create Account</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="flex flex-col items-center text-center gap-1">
+          <p class="font-body text-body-md text-on-surface-variant">
+            Already have an account?
+            <a class="font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm ml-1"
+              href="{% url 'accounts:login' %}">
+              <span>Sign In</span>
+            </a>
+          </p>
+
+          <p class="font-label text-label-sm text-on-surface-variant text-pretty">
+            We'll send a verification code to your email to complete registration.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="tb-auth-legal w-full max-w-md mx-auto flex flex-wrap items-center justify-center gap-gutter-lg pt-5 sm:pt-6">
+      <a class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+        href="{% url 'privacy' %}">
+        <span>Privacy Policy</span>
+      </a>
+
+      <a class="font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change"
+        href="{% url 'terms' %}">
+        <span>Terms &amp; Conditions</span>
+      </a>
+    </footer>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script type="module" src="{% static 'js/accounts/signup.mjs' %}"></script>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Trashbolt | Booking {{ booking.reference }}{% endblock %}
+{% block meta_title %}Trashbolt | Booking Details{% endblock %}
+{% block meta_description %}View your Trashbolt collection request details and status.{% endblock %}
+{% block og_description %}View your Trashbolt collection request details and status.{% endblock %}
+{% block twitter_title %}Trashbolt | Booking Details{% endblock %}
+{% block twitter_description %}View your Trashbolt collection request details and status.{% endblock %}
+{% block body_class %}bg-background text-on-background font-body antialiased selection:bg-primary-container selection:text-on-primary-container{% endblock %}
+{% block page_name %}booking-details{% endblock %}
+{% block content %}
+  <div class="min-h-[884px] flex flex-col lg:flex-row">
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 bg-surface border-r border-outline z-30">
+      <div class="px-gutter-lg pt-gutter-lg pb-gutter-xl">
+        <a aria-label="Trashbolt Home" class="inline-flex items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          href="{% url 'home:home' %}">
+          <img alt="Trashbolt" class="h-10 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+        </a>
+      </div>
+      <nav aria-label="Application navigation" class="flex-1 px-gutter-md flex flex-col gap-gutter-xs">
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="home" href="{% url 'home:home' %}"><i aria-hidden="true" class="bi bi-house-door text-xl"></i><span>Home</span></a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="services" href="{% url 'services:services' %}"><i aria-hidden="true" class="bi bi-grid text-xl"></i><span>Services</span></a>
+        <a class="flex items-center gap-gutter-md min-h-[48px] px-gutter-md rounded-md text-on-surface-variant hover:bg-surface-variant hover:text-on-surface font-label text-label-lg"
+          data-nav-key="profile" href="{% url 'mytrashbolt:profile' %}"><i aria-hidden="true" class="bi bi-person text-xl"></i><span>MyTrashbolt</span></a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="bg-surface lg:bg-transparent">
+        <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-lg h-16 lg:h-20 flex items-center justify-between gap-gutter-md">
+          <a aria-label="Trashbolt Home" class="lg:hidden inline-flex items-center shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:home' %}">
+            <img alt="Trashbolt" class="h-9 w-auto object-contain" src="{% static 'images/trashbolt-navbar.png' %}">
+          </a>
+          <div class="hidden lg:block"></div>
+          <a aria-label="{% if notification_unread_count %}Notifications ({{ notification_unread_count }} unread){% else %}Notifications{% endif %}"
+            class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            href="{% url 'home:notifications' %}">
+            <i aria-hidden="true" class="bi {% if notification_unread_count %}bi-bell-fill{% else %}bi-bell{% endif %} text-xl"></i>
+            {% if notification_unread_count %}
+              <span aria-hidden="true" class="notification-badge bg-primary text-on-primary">{% if notification_unread_count > 99 %}99+{% else %}{{ notification_unread_count }}{% endif %}</span>
+            {% endif %}
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-4xl mx-auto px-page-margin md:px-gutter-lg pt-gutter-md pb-24 lg:pb-12 flex flex-col gap-gutter-lg">
+        <section aria-label="Booking header" class="flex flex-col gap-gutter-xs">
+          <a aria-label="Back" data-history-back class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline shadow-sm text-on-surface hover:bg-primary-container hover:text-primary"
+            href="{% url 'bookings:list' %}"><i aria-hidden="true" class="bi bi-arrow-left text-2xl leading-none"></i></a>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg text-on-surface">Booking Details</h1>
+            <span class="inline-flex items-center px-gutter-sm py-1 rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">
+              {{ booking.get_status_display }}
+            </span>
+          </div>
+          <p class="font-title text-title-md text-on-surface-variant tabular-nums">Booking Reference: {{ booking.reference }}</p>
+        </section>
+
+        <section aria-labelledby="booking-information-heading" class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" id="booking-information-heading">Collection Information</h2>
+          <dl class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+              <dt class="font-body text-body-md text-on-surface-variant">Service</dt>
+              <dd class="font-title text-title-md text-on-surface sm:text-right">{{ booking.service.name }}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+              <dt class="font-body text-body-md text-on-surface-variant">Request date</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums sm:text-right">{{ booking.created_at|date:"M j, Y g:i A" }}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+              <dt class="font-body text-body-md text-on-surface-variant">Collection address</dt>
+              <dd class="font-body text-body-md text-on-surface sm:text-right">{{ booking.collection_address }}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+              <dt class="font-body text-body-md text-on-surface-variant">Route</dt>
+              <dd class="font-body text-body-md text-on-surface sm:text-right">
+                {% if booking.collection_route %}{{ booking.get_collection_route_display }}{% else %}To be confirmed{% endif %}
+              </dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+              <dt class="font-body text-body-md text-on-surface-variant">
+                {% if booking.service.code == "monthly" %}Weekly route day{% elif booking.service.code == "scheduled" %}First requested pickup{% elif booking.status == "request_received" or booking.status == "confirmed" %}Requested collection date{% else %}Collection date{% endif %}
+              </dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums sm:text-right">
+                {% if booking.service.code == "monthly" %}
+                  {{ booking.get_collection_route_weekday_display }}
+                {% elif booking.collection_date %}
+                  {{ booking.collection_date|date:"D, M j, Y" }}
+                {% elif booking.service.code == "scheduled" %}
+                  To be confirmed
+                {% else %}
+                  As soon as available
+                {% endif %}
+              </dd>
+            </div>
+            {% if booking.collection_time %}
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+                <dt class="font-body text-body-md text-on-surface-variant">
+                  {% if booking.status == "request_received" or booking.status == "confirmed" %}Requested collection time{% else %}Collection time{% endif %}
+                </dt>
+                <dd class="font-body text-body-md text-on-surface tabular-nums sm:text-right">{{ booking.collection_time|time:"g:i A" }}</dd>
+              </div>
+            {% endif %}
+            {% if booking.instructions %}
+              <div class="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-gutter-md">
+                <dt class="font-body text-body-md text-on-surface-variant">Instructions</dt>
+                <dd class="font-body text-body-md text-on-surface sm:text-right text-pretty">{{ booking.instructions|linebreaksbr }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+        </section>
+
+        {% if booking.service.code == "monthly" or booking.service.code == "scheduled" %}
+          <section aria-labelledby="booking-pickups-heading" class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" id="booking-pickups-heading">
+              {% if booking.service.code == "monthly" %}Your four weekly pickups{% else %}Your selected pickups{% endif %}
+            </h2>
+            <ol class="flex flex-col gap-gutter-xs">
+              {% for visit in booking.collection_visits.all %}
+                <li class="flex justify-between gap-gutter-md">
+                  <span class="font-body text-body-md text-on-surface-variant">Pickup {{ visit.visit_number }} · {{ visit.get_time_slot_display|default:"Time to confirm" }}</span>
+                  <span class="font-body text-body-md text-on-surface text-right">
+                    {% if visit.collection_date %}{{ visit.collection_date|date:"D, M j, Y" }}{% else %}Date after payment{% endif %} · {{ visit.get_status_display }}
+                  </span>
+                </li>
+              {% empty %}
+                <li class="font-body text-body-md text-on-surface-variant">Pickup dates will be confirmed by the team.</li>
+              {% endfor %}
+            </ol>
+            <p class="font-body text-body-sm text-on-surface-variant">
+              {% if booking.service.code == "monthly" %}Your route weekday is shown above. The team confirms the pickup dates after payment.{% else %}The team confirms or adjusts these requested dates after payment.{% endif %}
+            </p>
+          </section>
+        {% endif %}
+
+        <section aria-labelledby="booking-status-heading" class="bg-surface rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface" id="booking-status-heading">Request Status</h2>
+          <p class="font-body text-body-md text-on-surface-variant">
+            {% if booking.status == "request_received" %}Your request has been received and is awaiting confirmation.
+            {% elif booking.status == "confirmed" %}Your payment is confirmed. The team is confirming your route and collection schedule.
+            {% elif booking.status == "team_assigned" %}A collection team has been assigned.
+            {% elif booking.status == "waste_collected" %}Your waste has been collected.
+            {% elif booking.status == "completed" %}This collection request is complete.
+            {% else %}This collection request has been cancelled.{% endif %}
+          </p>
+          {% if booking.status != "confirmed" and not booking.payment %}
+            <a class="tb-cta inline-flex items-center justify-center min-h-[48px] px-gutter-lg rounded-md text-on-primary font-label text-label-lg"
+              href="{% url 'payments:review' booking.pk %}">
+              Review and Pay
+            </a>
+          {% elif booking.payment and booking.payment.payment_status == "SUCCESSFUL" %}
+            <p class="font-label text-label-md text-primary">Payment confirmed</p>
+          {% endif %}
+        </section>
+      </main>
+    </div>
+
+    <nav aria-label="Bottom navigation" class="tb-mobile-nav lg:hidden">
+      <a class="tb-mobile-nav__item" data-nav-key="home" href="{% url 'home:home' %}"><i aria-hidden="true" class="bi bi-house-door"></i><span>Home</span></a>
+      <a class="tb-mobile-nav__item" data-nav-key="services" href="{% url 'services:services' %}"><i aria-hidden="true" class="bi bi-grid"></i><span>Services</span></a>
+      <a class="tb-mobile-nav__item" data-nav-key="profile" href="{% url 'mytrashbolt:profile' %}"><i aria-hidden="true" class="bi bi-person"></i><span>MyTrashbolt</span></a>
+    </nav>
+  </div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/shared/core.js' %}"></script>
+  <script src="{% static 'js/shared/ui.js' %}"></script>
+{% endblock %}
