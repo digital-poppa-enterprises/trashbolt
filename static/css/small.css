@@ -1313,15 +1313,6 @@
     opacity: .6
 }
 
-/* Inter (bundled, variable weight). */
-@font-face {
-    font-family: Inter;
-    src: url('../fonts/inter-latin-variable.woff2') format('woff2');
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-}
-
 /* Brand palette (--tb-*, documentation of the approved identity) and the Bootstrap
    variables (--bs-*) that re-point Bootstrap's defaults at it. */
 :root {
