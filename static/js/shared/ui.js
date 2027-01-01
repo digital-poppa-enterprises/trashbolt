@@ -1,16 +1,4 @@
-/**
- * Trashbolt shared UI behaviour — loaded on every page after core.js.
- *
- * Responsibilities (none of them page-specific):
- *   1. Startup splash        First page opened in a browser tab shows a brief branded splash.
- *   2. Auth viewport sync    Keeps Sign Up / Sign In / OTP fitted above the mobile keyboard.
- *   3. Active navigation     Marks the current section in the sidebar and mobile nav pill.
- *   4. Dialog accessibility  Focus management, Tab trapping and Escape for in-page modals.
- *   5. Notifications button  Bell button in the app header opens the Notifications screen.
- *
- * Every behaviour degrades safely: if this file fails to load, the splash stays
- * hidden (it is hidden by default in CSS) and page content remains usable.
- */
+/** Shared splash, navigation, dialog, and notification behavior. */
 (function () {
   'use strict';
 
@@ -18,14 +6,7 @@
   const page = document.body.dataset.page;
   const prefersReducedMotion = () => Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  /* ------------------------------------------------------------------------
-   * 1. Startup splash
-   *
-   * Shown once per browser tab, on whichever page is opened first. A session
-   * flag stops it repeating on internal navigation and refreshes. It is
-   * removed when the page has loaded, after a short minimum display time, and a
-   * fallback timer guarantees a stalled load can never leave it on screen.
-   * ---------------------------------------------------------------------- */
+  // Show the startup splash once per tab and hide it if loading stalls.
   (function startSplash() {
     const splash = dom.byId('tb-startup-screen');
     if (!splash) return;
@@ -60,14 +41,7 @@
     else window.addEventListener('load', finish, { once: true });
   })();
 
-  /* ------------------------------------------------------------------------
-   * 2. Auth viewport sync
-   *
-   * On phones the on-screen keyboard shrinks the visual viewport but not the
-   * layout viewport. We publish the visual height as --tb-visual-height and flag
-   * a "reduced" state so the auth card can top-align and scroll naturally
-   * instead of clipping its fields or submit button.
-   * ---------------------------------------------------------------------- */
+  // Resize auth pages to fit above the mobile keyboard.
   if (/^(signup|signin|otp)$/.test(page) && window.visualViewport) {
     const KEYBOARD_THRESHOLD_PX = 120;
     const syncAuthViewport = () => {
@@ -80,14 +54,7 @@
     window.addEventListener('resize', syncAuthViewport);
   }
 
-  /* ------------------------------------------------------------------------
-   * 3. Active navigation
-   *
-   * The sidebar (desktop/tablet) and the mobile pill list Home, Services and My
-   * Profile. A page that IS one of those is "current" (aria-current="page").
-   * Pages that belong to a section (e.g. Collection Details under Services)
-   * only tint their parent tab and deliberately do not claim to be current.
-   * ---------------------------------------------------------------------- */
+  // Highlight the current page or its parent section in navigation.
   const CURRENT_SECTION_BY_PAGE = { home: 'home', services: 'services', profile: 'profile' };
   const PARENT_SECTION_BY_PAGE = {
     'collection-details': 'services',
@@ -99,7 +66,7 @@
   };
   const SECTION_KEYS = ['home', 'services', 'profile'];
 
-  /** Which section a nav link points at: its data-nav-key, else inferred from its href. */
+  /** Get a link's section from its data attribute or URL. */
   function sectionOfLink(link) {
     const declared = link.getAttribute('data-nav-key');
     if (SECTION_KEYS.includes(declared)) return declared;
@@ -133,21 +100,9 @@
     });
   })();
 
-  /* ------------------------------------------------------------------------
-   * 4. Dialog accessibility
-   *
-   * In-page modals are `[role="dialog"][aria-modal="true"]` elements shown and
-   * hidden by toggling the `hidden` class (see Trashbolt.dom.setVisible). This
-   * layer needs no per-dialog code:
-   *   - when a dialog becomes visible, focus moves into it; when it hides,
-   *     focus returns to whatever opened it;
-   *   - Tab / Shift+Tab are trapped inside the top-most open dialog;
-   *   - Escape clicks the dialog's own close/cancel control (or hides it);
-   *   - clicking the dim backdrop (the dialog element itself) closes it.
-   * ---------------------------------------------------------------------- */
+  // Manage focus, Escape, and backdrop clicks for in-page dialogs.
   const DIALOG_SELECTOR = '[role="dialog"][aria-modal="true"]';
-  // Only modals that start hidden (via the `hidden` class) are managed here. Others, such
-  // as the landing page's navigation drawer, run their own open/close and focus logic.
+  // Leave dialogs that are initially visible to their page-specific code.
   const managedDialogs = Array.from(document.querySelectorAll(DIALOG_SELECTOR)).filter((dialog) => dialog.classList.contains('hidden'));
   const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const CLOSE_CONTROL_SELECTOR = '[data-modal-close], button[aria-label*="Close"], button[id*="close"], button[id^="cancel-"]';
@@ -217,13 +172,7 @@
     if (managedDialogs.includes(event.target)) event.target.classList.add('hidden');
   });
 
-  /* ------------------------------------------------------------------------
-   * 5. Notifications button
-   *
-   * Pages inside /bookings/ render the bell as a plain link. Elsewhere it is a
-   * <button>, which needs to navigate. "../bookings/…" resolves correctly from
-   * every sub-folder of the site.
-   * ---------------------------------------------------------------------- */
+  // Route the notifications button to the bookings page.
   const bell = dom.byId('notifications-btn');
   if (bell && bell.tagName === 'BUTTON') {
     bell.addEventListener('click', () => { window.location.href = '../bookings/notifications.html'; });

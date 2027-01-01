@@ -1,4 +1,4 @@
-/* Mobile-first defaults: generated utilities followed by project styles. */
+/* Mobile-first utilities and project styles. */
 
 .sr-only {
     position: absolute;
@@ -1313,8 +1313,7 @@
     opacity: .6
 }
 
-/* Brand palette (--tb-*, documentation of the approved identity) and the Bootstrap
-   variables (--bs-*) that re-point Bootstrap's defaults at it. */
+/* Brand colors and Bootstrap overrides. */
 :root {
     --tb-midnight-navy: #17243A;
     --tb-cobalt-blue: #315BDB;
@@ -1337,7 +1336,7 @@ img {
     max-width: 100%;
 }
 
-/* Prototype notices and the legal-information dialog. */
+/* Demo notice and legal dialog. */
 .tb-demo-note {
     margin: 1rem 0 0;
     padding: .75rem 1rem;
@@ -1395,7 +1394,7 @@ img {
     }
 }
 
-/* Landing hero. */
+/* Landing hero styles. */
 .hero-section {
     background-image: url('../images/trashbolt-hero.png');
     background-size: cover;
@@ -1427,14 +1426,7 @@ img {
 }
 
 
-/* ==========================================================================
-   Primary call-to-action (.tb-cta)
-   One shared look for the cobalt gradient button used on every screen, with
-   small per-page deltas for size and press/hover feedback. The landing page
-   keeps its own larger variant (below). Selectors keep the original
-   body[data-page] specificity so utility classes on the same element cannot
-   override them.
-   ========================================================================== */
+/* Shared call-to-action styles. */
 body[data-page] .tb-cta {
     background-color: #315BDB;
     background-image: linear-gradient(180deg, #3D67E6 0%, #315BDB 100%);
@@ -1445,7 +1437,7 @@ body[data-page] .tb-cta {
     transition: transform 150ms ease-out, box-shadow 150ms ease-out;
 }
 
-/* Size: auth screens are full-width 44px buttons; app screens hug their label. */
+/* Button sizes by page. */
 body[data-page="signup"] .tb-cta,
 body[data-page="signin"] .tb-cta,
 body[data-page="otp"] .tb-cta {
@@ -1481,7 +1473,7 @@ body[data-page="review-and-payment"] .tb-cta {
     padding: 0 24px;
 }
 
-/* Hover lift (not on Services or Profile, which have none) */
+/* Hover styles. */
 body[data-page="signup"] .tb-cta:hover:not(:disabled),
 body[data-page="signin"] .tb-cta:hover:not(:disabled),
 body[data-page="otp"] .tb-cta:hover:not(:disabled),
@@ -1498,7 +1490,7 @@ body[data-page="booking-details"] .tb-cta:hover {
         0 2px 6px rgba(23, 36, 58, 0.12);
 }
 
-/* Pressed state */
+/* Pressed styles. */
 body[data-page="home"] .tb-cta:active,
 body[data-page="collection-details"] .tb-cta:active {
     transform: translateY(0);
@@ -1513,7 +1505,7 @@ body[data-page="otp"] .tb-cta:active:not(:disabled) {
         0 3px 10px -2px rgba(49, 91, 219, 0.28);
 }
 
-/* Spinner inside submit buttons (Sign Up, Sign In, OTP, Review and Payment) */
+/* Submit button spinner. */
 @keyframes spin {
     to {
         transform: rotate(360deg);
@@ -1603,7 +1595,7 @@ body[data-page="landing"] .tb-cta:active {
     opacity: 0.8;
 }
 
-/* Minimal Tailwind preflight needed by the supplied screens, layered over Bootstrap Reboot. */
+/* Base styles needed by the supplied screens. */
 a {
     color: inherit;
     text-decoration: none;
@@ -1625,7 +1617,7 @@ select {
 }
 
 
-/* Branded first-session startup screen */
+/* Startup screen. */
 .tb-startup-screen {
     position: fixed;
     inset: 0;
@@ -1666,7 +1658,7 @@ select {
     }
 }
 
-/* Detached, safe-area-aware mobile navigation pill */
+/* Mobile navigation. */
 .tb-mobile-nav {
     position: fixed;
     z-index: 40;
@@ -1755,7 +1747,7 @@ select {
     }
 }
 
-/* Accessible contextual skeleton regions */
+/* Loading placeholders. */
 .tb-skeleton-region {
     position: relative;
     isolation: isolate;
@@ -2174,7 +2166,7 @@ select {
     }
 }
 
-/* Viewport-fitted authentication screens; all copy and controls remain in normal flow. */
+/* Keep authentication screens usable above the mobile keyboard. */
 body[data-page="signup"],
 body[data-page="signin"],
 body[data-page="otp"] {
@@ -2361,7 +2353,7 @@ body[data-page="otp"] {
     }
 }
 
-/* Put saved addresses before account links on mobile and tablet only. */
+/* Order profile sections on mobile and tablet. */
 @media (max-width: 1023.98px) {
     body[data-page="profile"] main .tb-profile-personal-column {
         display: contents;
@@ -2380,7 +2372,7 @@ body[data-page="otp"] {
     }
 }
 
-/* Landing-page refinements: accessible logo scale, balanced actions and clearer hero copy. */
+/* Landing page refinements. */
 .tb-signin-link {
     border: 1px solid #315BDB;
     padding-inline: 14px;
@@ -2457,7 +2449,7 @@ body[data-page="landing"] .tb-startup-screen__icon {
     }
 }
 
-/* Shared action and navigation refinements. */
+/* Shared buttons and navigation. */
 .tb-explore-services,
 .tb-mobile-signin {
     font-size: 17px !important;
@@ -2647,6 +2639,7 @@ body[data-page="notifications"] #seeded-demo-note {
     color: #FFFFFF;
     background: #315BDB;
 }
+
 .tb-whatsapp-support {
     position: fixed;
     z-index: 50;

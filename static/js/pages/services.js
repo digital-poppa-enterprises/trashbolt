@@ -1,8 +1,4 @@
-/**
- * Services (app/services.html): the three collection services.
- *
- * A ?service= parameter highlights the corresponding service card.
- */
+/** Highlight the selected service from the ?service= URL parameter. */
 (function () {
   'use strict';
 

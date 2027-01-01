@@ -16,7 +16,8 @@ from pathlib import Path
 from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+# Project paths.
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 
@@ -46,10 +47,12 @@ CSRF_TRUSTED_ORIGINS = [
     if origin.strip()
 ]
 
-# Paystack
+# Paystack settings.
+
 PAYSTACK_SECRET_KEY = os.environ.get('PAYSTACK_SECRET_KEY', '')
 
-# WhatsApp Support
+# WhatsApp support settings.
+
 WHATSAPP_SUPPORT_NUMBER = os.environ.get('WHATSAPP_SUPPORT_NUMBER', '2349025674150')
 WHATSAPP_SUPPORT_MESSAGE = os.environ.get(
     'WHATSAPP_SUPPORT_MESSAGE',
@@ -57,7 +60,7 @@ WHATSAPP_SUPPORT_MESSAGE = os.environ.get(
 )
 
 
-# Application definition
+# Apps and middleware.
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -67,7 +70,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    # Custom apps
+    # Project apps.
+
     'accounts',
     'home',
     'services',
@@ -113,8 +117,7 @@ TEMPLATES = [
 WSGI_APPLICATION = 'trashbolt.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
+# Database settings.
 
 DATABASES = {
     'default': {
@@ -124,8 +127,7 @@ DATABASES = {
 }
 
 
-# Password validation
-# https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
+# Password rules.
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -146,8 +148,7 @@ AUTH_USER_MODEL = 'accounts.User'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# Internationalization
-# https://docs.djangoproject.com/en/6.1/topics/i18n/
+# Language and timezone.
 
 LANGUAGE_CODE = 'en-us'
 
@@ -158,8 +159,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/6.1/howto/static-files/
+# Static files.
 
 STATIC_URL = '/static/'
 
@@ -183,8 +183,7 @@ STORAGES = {
 }
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
+# Email settings.
 
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')

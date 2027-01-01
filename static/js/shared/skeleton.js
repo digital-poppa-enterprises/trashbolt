@@ -1,18 +1,4 @@
-/**
- * Trashbolt loading skeletons — loaded on every page after ui.js.
- *
- * Regions of a page that show local demonstration data declare, in the HTML:
- *   data-skeleton-template   which placeholder layout to show (a key of TEMPLATES)
- *   data-skeleton-group      which page-script "finish" call releases it
- *   data-skeleton-label      what a screen reader announces ("Loading <label>")
- *
- * On load each region is covered by a decorative placeholder (aria-hidden) plus
- * a visually hidden status message, and marked aria-busy. A page script calls
- * Trashbolt.finishLoading(group) once its data has been rendered, which removes
- * the placeholder. No network request or artificial delay is involved — the
- * data is local — so the skeleton is only visible for a fraction of a second.
- * A bounded timer releases every region even if a page script fails.
- */
+/** Shared loading placeholders for page regions with local data. */
 (function () {
   'use strict';
 
@@ -111,10 +97,7 @@
     });
   }
 
-  /**
-   * Releases every skeleton region in `group` (or all regions for '*') after a
-   * short fade delay. Page scripts call this once their content is rendered.
-   */
+  /** Remove loading placeholders from a group after its content is ready. */
   function finishLoading(group, delayMs = 180) {
     const regions = Array.from(document.querySelectorAll('[data-skeleton-group]'))
       .filter((region) => group === '*' || region.getAttribute('data-skeleton-group') === group);
@@ -136,6 +119,6 @@
   window.Trashbolt.finishLoading = finishLoading;
   showSkeletons();
 
-  // Safety net: never leave a region busy if a page script stalls or throws.
+  // Clear placeholders if a page script does not finish.
   window.setTimeout(() => finishLoading('*', 0), SAFETY_RELEASE_MS);
 })();

@@ -1,19 +1,10 @@
-/**
- * Landing page (index.html): mobile navigation drawer, FAQ accordion and the
- * legal-information dialog.
- */
+/** Landing page menu, FAQ, and legal dialog behavior. */
 (function () {
   'use strict';
 
   const { byId } = window.Trashbolt.dom;
 
-  /* ------------------------------------------------------------------------
-   * Mobile navigation drawer (below the 1024px desktop breakpoint)
-   *
-   * While open: the page behind is made inert and scroll-locked, focus is
-   * trapped in the drawer, Escape / backdrop / any link closes it, and focus
-   * returns to the menu button. Resizing up to desktop closes it too.
-   * ---------------------------------------------------------------------- */
+  // Mobile menu: trap focus and close it on Escape, backdrop, or navigation.
   const toggle = byId('mobile-menu-toggle');
   const overlay = byId('mobile-menu-overlay');
   const backdrop = byId('mobile-menu-backdrop');
@@ -27,7 +18,7 @@
     let inertBackup = [];
     let bodyOverflowBefore = '';
 
-    /** Makes everything except the drawer inert, remembering prior state. */
+    /** Disable the page behind the menu and restore its previous state later. */
     function setBackgroundInert(makeInert) {
       if (!makeInert) {
         inertBackup.forEach(([element, previous]) => { element.inert = previous; });
@@ -116,9 +107,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-   * FAQ accordion — each trigger toggles the panel named by aria-controls.
-   * ---------------------------------------------------------------------- */
+  // Toggle each FAQ panel named by its trigger's aria-controls.
   document.querySelectorAll('.faq-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       const wasExpanded = trigger.getAttribute('aria-expanded') === 'true';
